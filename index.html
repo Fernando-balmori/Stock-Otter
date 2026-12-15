@@ -193,7 +193,19 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
  </div>
 </div></div></div></section>
 
-<section class="pg" id="p-news"><div class="card"><h2>Market headlines · illustrative demo</h2><div class="chips" id="nchips"></div><div id="news"></div></div></section>
+<section class="pg" id="p-news">
+<div class="card">
+ <h2>Live market news</h2>
+ <p class="sub" style="font-size:12px">External news timeline provided by TradingView. Headlines and availability depend on its sources and settings.</p>
+ <div class="tradingview-widget-container" style="height:600px;width:100%">
+  <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+  <div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/news/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Market news</a> <span class="sub">by TradingView</span></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+  {"feedMode":"all_symbols","isTransparent":false,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"light","locale":"en"}
+  </script>
+ </div>
+</div>
+<div class="card"><h2>Market headlines · illustrative demo</h2><div class="chips" id="nchips"></div><div id="news"></div></div></section>
 
 <section class="pg" id="p-pred">
  <div class="card"><div class="top"><div><div class="sub" id="p-name"></div><h2 id="p-title" style="margin:0"></h2></div><div class="ctl"><span class="ctb ctl"></span><span class="ctl" id="hz"></span></div></div>
