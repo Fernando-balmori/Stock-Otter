@@ -143,7 +143,7 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
 <div class="g2"><div class="card"><h2>Holdings</h2><div class="tw"><table id="pf-t"></table></div></div><div class="card"><h2 id="pf-h"></h2><div class="ctl"><input id="pf-q" class="qi" type="number" min="1" value="10"><button id="pf-buy">Buy</button><button id="pf-sell">Sell</button></div><p class="sub" id="pf-msg">Search any share above, then buy or sell with practice money.</p></div></div>
 <div class="g2" style="grid-template-columns:1fr 1fr"><div class="card"><h2>Allocation</h2><div id="pf-al"></div></div><div class="card"><h2>Trade history</h2><div class="log" id="pf-hist"></div></div></div></section>
 <section class="pg" id="p-tools"><div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><div class="card"><h2>Position size &amp; risk</h2><div class="sub" style="font-size:12px">Prices for <b id="t-cur"></b>. Keep account size and prices in one currency.</div><div class="fr"><span>Account size</span><input id="t-acc" class="qi" type="number" value="10000"></div><div class="fr"><span>Risk per trade (%)</span><input id="t-rk" class="qi" type="number" step="0.1" value="1"></div><div class="fr"><span>Entry price</span><input id="t-en" class="qi" type="number" step="any"></div><div class="fr"><span>Stop-loss price</span><input id="t-st" class="qi" type="number" step="any"></div><div class="fr"><span>Target price</span><input id="t-tg" class="qi" type="number" step="any"></div><div class="stats" id="t-o1"></div></div><div class="card"><h2>Growth &amp; monthly investing</h2><div class="fr"><span>Starting amount</span><input id="t-p0" class="qi" type="number" value="5000"></div><div class="fr"><span>Added each month</span><input id="t-mo" class="qi" type="number" value="200"></div><div class="fr"><span>Yearly return (%)</span><input id="t-r" class="qi" type="number" step="0.1" value="7"></div><div class="fr"><span>Years</span><input id="t-y" class="qi" type="number" value="10"></div><div class="stats" id="t-o2"></div><p class="sub" style="font-size:12px">An illustration with a constant return. Real markets move up and down.</p></div><div class="card"><h2>Currency converter</h2><div class="fr"><span>Amount</span><input id="t-am" class="qi" type="number" value="100"></div><div class="fr"><span>From</span><select id="t-f" class="qi"><option>USD</option><option>CHF</option><option>EUR</option><option>GBP</option></select></div><div class="fr"><span>To</span><select id="t-to" class="qi"><option>USD</option><option selected>CHF</option><option>EUR</option><option>GBP</option></select></div><div class="stats" id="t-o3"></div><p class="sub" style="font-size:12px">Approximate fixed rates, not live.</p></div><div class="card"><h2>Data &amp; backups</h2><p class="sub" style="font-size:13px">Keep a copy of your saved stocks, practice portfolio, alerts and chart preferences. Backups stay on your device unless you export the file.</p><div class="ctl"><button id="backup-export">Download backup</button><button id="backup-import">Restore backup</button><button id="portfolio-export">Export holdings CSV</button><input id="backup-file" type="file" accept=".json,application/json" style="display:none"></div><p class="sub" id="backup-status" style="font-size:12px;margin-top:10px">Your browser stores these settings locally. Export a backup before changing devices or clearing browser data.</p></div></div></section>
-<footer>Educational demo only. Unless the market-data status above says Connected, displayed prices and historical series are simulated. Headlines are illustrative, analyst figures are reference snapshots that may be stale, and forecasts are uncertain model estimates—not guarantees or trading recommendations. The practice portfolio uses virtual money.</footer>
+<footer>Educational demo only. When the market status lists Twelve Data quotes, only the symbols included in that feed have real latest-available quotes; other symbols and historical chart series remain simulated. Headlines are illustrative, analyst figures are reference snapshots that may be stale, and forecasts are uncertain model estimates—not guarantees or trading recommendations. The practice portfolio uses virtual money.</footer>
 </div>
 <script>
 (function(){
@@ -185,7 +185,34 @@ async function loadRealSymbol(s,withHistory){
   if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
  }catch(err){marketStatus('Not connected · '+err.message+' · Configure the server API key',false)}finally{marketBusy[s]=false}
 }
-function refreshMarket(){if(location.hostname==='github.io'||location.hostname.endsWith('.github.io')){marketStatus('Demo mode · GitHub Pages hosts the website, not the Node market-data server',false);return}var targets=[sel].concat(WL).filter(function(s,i,a){return a.indexOf(s)===i});targets.forEach(function(s){loadRealSymbol(s,!REAL[s])})}
+var staticMarketLastFetch=0;
+async function loadPublishedMarketData(){
+ try{
+  var response=await fetch('market-data.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Market data file is not published yet');
+  var data=await response.json(),quotes=data.quotes||{},count=0,stamp=Date.parse(data.updated_at)||Date.now();
+  Object.keys(quotes).forEach(function(sym){
+   if(!M[sym])return;
+   var q=quotes[sym],price=Number(q.price),prev=Number(q.previous_close);
+   if(!Number.isFinite(price)||price<=0)return;
+   if(!D[sym])get(sym);
+   D[sym][N-1]=price;M[sym].p=price;
+   Q[sym]={price:price,previous:Number.isFinite(prev)&&prev>0?prev:D[sym][N-2],timestamp:q.timestamp||data.updated_at||null};
+   count++;
+  });
+  if(!count)throw new Error('No valid quotes published yet');
+  lastMarketUpdate=stamp;
+  marketStatus('Twelve Data · '+count+' real quotes · other symbols and chart history remain simulated',true);
+  if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
+ }catch(err){marketStatus('Demo mode · waiting for published Twelve Data quotes',false)}
+}
+function refreshMarket(){
+ if(location.hostname==='github.io'||location.hostname.endsWith('.github.io')){
+  if(Date.now()-staticMarketLastFetch<300000)return;
+  staticMarketLastFetch=Date.now();loadPublishedMarketData();return
+ }
+ var targets=[sel].concat(WL).filter(function(s,i,a){return a.indexOf(s)===i});targets.forEach(function(s){loadRealSymbol(s,!REAL[s])})
+}
 
 function sma(a,n,i){if(i<n-1)return null;var s=0;for(var j=i-n+1;j<=i;j++)s+=a[j];return s/n}
 function rsi(a){var g=0,l=0;for(var i=N-14;i<N;i++){var d=a[i]-a[i-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)}
