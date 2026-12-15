@@ -1,0 +1,52 @@
+name: Stock Otter checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'server.js'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'server.js'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check server JavaScript syntax
+        run: node --check server.js
+      - name: Check dashboard JavaScript syntax and HTML references
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(s => s.includes('(function(){'));
+          if (scripts.length !== 1) throw new Error('Expected exactly one main dashboard script; found ' + scripts.length);
+          fs.writeFileSync('/tmp/stock-otter-dashboard.js', scripts[0]);
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+          const idSet = new Set(ids);
+          const used = [...scripts[0].matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)].map(m => m[1]);
+          const missing = [...new Set(used.filter(id => !idSet.has(id)))];
+          if (missing.length) throw new Error('JavaScript references missing HTML IDs: ' + missing.join(', '));
+          const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map(m => m[1]);
+          const broken = [...new Set(anchors.filter(id => !idSet.has(id)))];
+          if (broken.length) throw new Error('Broken in-page links: ' + broken.join(', '));
+          console.log('HTML checks passed: ' + ids.length + ' unique IDs and ' + new Set(used).size + ' referenced IDs.');
+          NODE
+          node --check /tmp/stock-otter-dashboard.js
