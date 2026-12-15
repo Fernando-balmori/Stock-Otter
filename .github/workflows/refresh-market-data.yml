@@ -24,7 +24,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
 
-          const apiKey = process.env.TWELVE_DATA_API_KEY;
+          (async () => {\n          const apiKey = process.env.TWELVE_DATA_API_KEY;
           if (!apiKey) {
             throw new Error('Add TWELVE_DATA_API_KEY under repository Actions secrets.');
           }
