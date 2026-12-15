@@ -1,0 +1,99 @@
+name: Refresh personal market quotes
+
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-quotes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Stock Otter
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Fetch latest quotes from Twelve Data
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const apiKey = process.env.TWELVE_DATA_API_KEY;
+          if (!apiKey) {
+            throw new Error('Add TWELVE_DATA_API_KEY under repository Actions secrets.');
+          }
+
+          // Keep the first pass to the main US symbols used across the dashboard.
+          // Eight calls per hourly run stays comfortably below the free daily allowance.
+          const symbols = ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA', 'META', 'AMD'];
+          const file = 'market-data.json';
+          let output = { provider: 'Twelve Data', updated_at: null, quotes: {} };
+
+          if (fs.existsSync(file)) {
+            try {
+              const previous = JSON.parse(fs.readFileSync(file, 'utf8'));
+              if (previous && previous.quotes) output.quotes = previous.quotes;
+            } catch (_) {}
+          }
+
+          for (let i = 0; i < symbols.length; i++) {
+            const symbol = symbols[i];
+            if (i > 0) await new Promise(resolve => setTimeout(resolve, 8000));
+
+            const url = new URL('https://api.twelvedata.com/quote');
+            url.searchParams.set('symbol', symbol);
+            url.searchParams.set('apikey', apiKey);
+
+            try {
+              const response = await fetch(url);
+              const data = await response.json();
+              const price = Number(data.close ?? data.price);
+              const previous = Number(data.previous_close);
+
+              if (!response.ok || data.status === 'error' || data.code || !Number.isFinite(price) || price <= 0) {
+                console.log('Quote unavailable for ' + symbol + ': ' + (data.message || 'invalid quote'));
+                continue;
+              }
+
+              output.quotes[symbol] = {
+                price,
+                previous_close: Number.isFinite(previous) && previous > 0 ? previous : null,
+                timestamp: data.timestamp || data.datetime || null,
+                retrieved_at: new Date().toISOString(),
+                currency: data.currency || 'USD'
+              };
+              console.log('Updated ' + symbol);
+            } catch (error) {
+              console.log('Request failed for ' + symbol + ': ' + error.message);
+            }
+          }
+
+          const updated = symbols.filter(symbol => output.quotes[symbol]?.retrieved_at &&
+            Date.now() - Date.parse(output.quotes[symbol].retrieved_at) < 10 * 60 * 1000);
+
+          if (updated.length === 0) {
+            throw new Error('No fresh quotes were returned. Check the API key and Twelve Data quota.');
+          }
+
+          output.updated_at = new Date().toISOString();
+          fs.writeFileSync(file, JSON.stringify(output, null, 2) + '\n');
+          console.log('Published fresh quotes for ' + updated.length + ' symbols.');
+          NODE
+
+      - name: Commit refreshed quote file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-data.json
+          if git diff --cached --quiet; then
+            echo "No market-data changes to publish."
+          else
+            git commit -m "Refresh personal market quotes"
+            git push
+          fi
