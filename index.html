@@ -6,6 +6,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <meta name="description" content="Stock Otter is an educational market dashboard with watchlists, charts, screeners, forecasts and a virtual practice portfolio. Prices and examples may be simulated unless a market-data connection is configured.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<script>try{var savedTheme=localStorage.getItem("stockotter-theme");if(savedTheme==="light"||savedTheme==="dark")document.documentElement.dataset.theme=savedTheme}catch(e){}</script>
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--up:#059669;--dn:#e11d48;--acc:#4f46e5;--acc2:#06b6d4;--chip:#eef2f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e17;--card:#121826;--ink:#e8edf6;--mut:#8593a8;--line:#1f2937;--up:#34d399;--dn:#fb7185;--acc:#818cf8;--acc2:#22d3ee;--chip:#1a2233;color-scheme:dark}}
@@ -101,6 +103,7 @@ canvas{border-radius:12px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){.wrap{padding:14px 12px 34px}canvas{height:260px}.tiles{grid-template-columns:repeat(2,1fr)}.big{font-size:28px}.card{padding:14px}nav button{padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;border-radius:10px;background:var(--acc);color:white;font-weight:700}.skip-link:focus{top:12px}
 footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
 
 /* STOCK OTTER — NIGHT TERMINAL REDESIGN */
@@ -202,13 +205,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
+<a class="skip-link" href="#p-dash">Skip to dashboard</a>
 <div class="wrap">
 <header>
  <div><div class="brand">🦦 Stock Otter</div><h1>Welcome, Fernando</h1><div class="sub" id="date"></div></div>
- <div class="sw"><input id="q" placeholder="Search shares, e.g. NVDA, Apple, Givaudan… (press /)" autocomplete="off"><div id="sug"></div></div>
- <button class="tbtn" id="theme">◐ Theme</button>
+ <div class="sw"><input id="q" type="search" aria-label="Search stocks by ticker or company name" placeholder="Search shares, e.g. NVDA, Apple, Givaudan… (press /)" autocomplete="off" spellcheck="false"><div id="sug"></div></div>
+ <button class="tbtn" id="theme" type="button" aria-label="Toggle colour theme" aria-pressed="false">◐ Theme</button>
 </header>
-<div id="market-status" class="card" style="padding:10px 14px;margin:10px 0;font-size:13px"><span id="market-dot" class="dot" style="background:var(--mut);animation:none"></span><b>Market data:</b> <span id="market-label">Demo mode — live market data is not connected</span><span id="market-updated" class="sub" style="float:right">Not connected</span></div><nav id="nav"></nav>
+<div id="market-status" role="status" aria-live="polite" aria-atomic="true" class="card" style="padding:10px 14px;margin:10px 0;font-size:13px"><span id="market-dot" class="dot" style="background:var(--mut);animation:none"></span><b>Market data:</b> <span id="market-label">Demo mode — live market data is not connected</span><span id="market-updated" class="sub" style="float:right">Not connected</span></div><nav id="nav" aria-label="Main navigation"></nav>
 
 <section class="pg" id="p-dash">
  <div class="card otter" id="otter"></div><div class="tiles" id="tiles"></div>
@@ -610,7 +614,8 @@ $('sv-add').onclick=function(){var k=WL.indexOf(sel);k>-1?WL.splice(k,1):WL.push
 $('star').onclick=function(){var k=WL.indexOf(sel);k>-1?WL.splice(k,1):WL.push(sel);sv();dash()};
 $('pf-buy').onclick=function(){trade(1)};$('pf-sell').onclick=function(){trade(-1)};$('pf-reset').onclick=function(){P={cash:100000,pos:{}};sv();$('pf-msg').textContent='Portfolio reset.';pv()};
 $('l-pause').onclick=function(){paused=!paused;this.textContent=paused?'Resume':'Pause';liveUI()};
-$('theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';show(tab)};
+$('theme').onclick=function(){var r=document.documentElement,next=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=next;try{localStorage.setItem('stockotter-theme',next)}catch(e){}this.setAttribute('aria-pressed',String(next==='dark'));var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=next==='dark'?'#070b14':'#f3f6fc';show(tab)};
+try{var initialTheme=document.documentElement.dataset.theme||'dark';$('theme').setAttribute('aria-pressed',String(initialTheme==='dark'));var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=initialTheme==='dark'?'#070b14':'#f3f6fc'}catch(e){}
 $('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' · Here’s your market snapshot';
 document.addEventListener('keydown',e=>{var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||e.metaKey||e.ctrlKey)return;if(e.key==='/'){e.preventDefault();$('q').focus()}else if(e.key>='1'&&e.key<='9'&&TABS[e.key-1])show(TABS[e.key-1][0])});
 addEventListener('resize',function(){show(tab)});
