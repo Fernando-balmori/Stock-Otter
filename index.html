@@ -120,7 +120,27 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
  <canvas id="d-cv"></canvas><div class="stats" id="stats"></div></div><div class="card" id="movers"></div><div class="card" id="alerts-card"></div>
 </section>
 
-<section class="pg" id="p-mkts"><div class="card"><h2>Markets</h2><div class="chips" id="scr"></div><p class="sub" style="font-size:12px">Screen results use the currently loaded data. Model bullish/bearish filters are statistical estimates, not signals to buy or sell.</p><div id="heat"></div><div class="chips" id="secs"></div><div class="tw"><table id="tbl"></table></div></div></section>
+<section class="pg" id="p-mkts"><div class="card"><h2>Markets</h2><div class="chips" id="scr"></div><p class="sub" style="font-size:12px">Screen results use the currently loaded data. Model bullish/bearish filters are statistical estimates, not signals to buy or sell.</p><div id="heat"></div><div class="chips" id="secs"></div><div class="tw"><table id="tbl"></table></div><div class="card" style="margin-top:16px">
+ <div class="top"><div><h2 style="margin:0">Live global stock market</h2><div class="sub">TradingView market screener · browse a much wider list of listed stocks</div></div><a href="https://www.tradingview.com/screener/" target="_blank" rel="noopener noreferrer" style="color:var(--acc);font-weight:600">Open global screener ↗</a></div>
+ <p class="sub" style="font-size:12px;margin:8px 0 12px">Live market data is supplied directly by TradingView. Use the screener's market selector to explore supported countries. Exchange data may be real-time, delayed or end-of-day depending on the exchange and its data permissions.</p>
+ <div class="tradingview-widget-container" style="height:650px;width:100%">
+  <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+  <div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/screener/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Stock Screener</a> <span class="sub">by TradingView</span></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+  {
+   "width":"100%",
+   "height":"100%",
+   "defaultColumn":"overview",
+   "defaultScreen":"most_capitalized",
+   "showToolbar":true,
+   "locale":"en",
+   "market":"us",
+   "colorTheme":"light"
+  }
+  </script>
+ </div>
+ <p class="sub" style="font-size:12px;margin-top:10px">This is a separate live-data view. It does not turn the demo prices in Stock Otter's own catalogue, historical charts or forecasts into real quotes.</p>
+</div></div></section>
 
 <section class="pg" id="p-news"><div class="card"><h2>Market headlines · illustrative demo</h2><div class="chips" id="nchips"></div><div id="news"></div></div></section>
 
