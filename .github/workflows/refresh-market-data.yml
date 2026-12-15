@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# Prevent overlapping refreshes from consuming the API quota or racing on market-data.json.
+concurrency:
+  group: stock-otter-market-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh-quotes:
     runs-on: ubuntu-latest
