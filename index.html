@@ -117,7 +117,9 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
  <div class="card otter" id="otter"></div><div class="tiles" id="tiles"></div>
  <div class="card"><div class="top"><div><div class="sub" id="d-name"></div><div class="big" id="d-price"></div><div id="d-chg"></div></div><div class="ctl" id="ranges"></div></div>
  <div class="ctl" style="margin-top:8px"><span class="ctb ctl"></span><button id="star"></button><button id="fc">Forecast: on</button><button id="sma">SMA 20/50: off</button><button id="bbb">Bollinger: off</button><button id="vlb">Volume: off</button></div>
- <canvas id="d-cv"></canvas><div class="stats" id="stats"></div></div><div class="card" id="movers"></div><div class="card" id="alerts-card"></div>
+ <canvas id="d-cv"></canvas><div class="stats" id="stats"></div></div>
+ <div class="card"><div class="top"><div><h2 style="margin:0">Independent TradingView chart</h2><div class="sub" id="tv-chart-label">Separate market-data chart for selected symbol</div></div><a id="tv-chart-link" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style="color:var(--acc);font-weight:600">Open on TradingView ↗</a></div><div id="tv-chart" style="height:520px;width:100%;margin-top:10px"></div><p class="sub" style="font-size:12px;margin-top:8px">This chart is provided by TradingView and is separate from Stock Otter's built-in historical series and forecasts. Real-time availability depends on exchange permissions; some data may be delayed.</p></div>
+ <div class="card" id="movers"></div><div class="card" id="alerts-card"></div>
 </section>
 
 <section class="pg" id="p-mkts"><div class="card"><h2>Markets</h2><div class="chips" id="scr"></div><p class="sub" style="font-size:12px">Screen results use the currently loaded data. Model bullish/bearish filters are statistical estimates, not signals to buy or sell.</p><div id="heat"></div><div class="chips" id="secs"></div><div class="tw"><table id="tbl"></table></div><div class="card" style="margin-top:16px">
@@ -325,7 +327,23 @@ function chart(cv,s,f,o){o=o||{};var dpr=devicePixelRatio||1,W=cv.clientWidth,H=
  cv._g={tot:tot,pr:pr};cv._r=function(){chart(cv,s,f,o)};
  if(!cv._b){cv._b=1;cv._m=-1;cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect(),g=cv._g;cv._m=Math.round((e.clientX-r.left)/((r.width-g.pr)/(g.tot-1)));if(cv._r)cv._r()});cv.addEventListener('pointerleave',function(){cv._m=-1;cv._r&&cv._r()})}}
 function stat(l,v){return '<div class="st" title="'+(GL[l]||'')+'"><span>'+l+'</span><b>'+v+'</b></div>'}
-function dash(){var t=M[sel],i=info(sel),a=get(sel),n=range,s=a.slice(-n),f=fcOn?forecast(a,30):[];
+function tvSymbol(s){
+ var nyse={JPM:1,BAC:1,WFC:1,GS:1,V:1,MA:1,UBER:1,DIS:1,KO:1,PEP:1,PG:1,WMT:1,COST:1,HD:1,NKE:1,MCD:1,XOM:1,CVX:1,BA:1,CAT:1,GE:1,T:1,VZ:1,JNJ:1,PFE:1,MRK:1,ABBV:1,LLY:1,UNH:1,IBM:1,ORCL:1,CRM:1,CSCO:1,SHOP:1,ABNB:1,LOW:1,TGT:1,SBUX:1,INTC:1,DE:1,GM:1,F:1};
+ if(s==='SPX')return 'FOREXCOM:SPXUSD';
+ if(s==='DXY')return 'TVC:DXY';
+ return (nyse[s]?'NYSE:':'NASDAQ:')+s
+}
+function renderTvChart(s){
+ var host=$('tv-chart'),sym=tvSymbol(s);
+ $('tv-chart-label').textContent='TradingView market chart · '+sym;
+ $('tv-chart-link').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(sym);
+ host.innerHTML='<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div><div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Advanced Chart</a> <span class="sub">by TradingView</span></div></div>';
+ var c=host.firstElementChild,el=document.createElement('script');
+ el.type='text/javascript';el.async=true;el.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+ el.text=JSON.stringify({autosize:true,symbol:sym,interval:'D',timezone:'Etc/UTC',theme:'light',style:'1',locale:'en',allow_symbol_change:true,calendar:false,hide_side_toolbar:false,withdateranges:true,details:true,hotlist:false,studies:[],support_host:'https://www.tradingview.com'});
+ c.appendChild(el)
+}
+function dash(){var t=M[sel],i=info(sel),a=get(sel),n=range,s=a.slice(-n),f=fcOn?forecast(a,30):[];renderTvChart(sel);
  $('tiles').innerHTML=['SPX'].concat(WL).slice(0,9).map(function(k){var q=info(k),u=q.pc>=0;return '<button class="tile'+(k===sel?' on':'')+(q.pc>=0?' u':' d')+'" data-s="'+k+'"><b>'+k+'</b> <span class="n">'+M[k].n+'</span><div class="p">'+fmt(q.l)+'</div><div class="'+cls(q.pc)+'" style="font-size:13px">'+(u?'▲ ':'▼ ')+pc(q.pc)+'</div></button>'}).join('');
  $('d-name').textContent=t.n+' · '+sel+' · '+t.sec+' · '+t.reg+(t.cur==='USD'?'':' · prices in '+t.cur);$('star').textContent=WL.indexOf(sel)>-1?'★ Saved':'☆ Save';otter();movers();alerts();$('d-price').textContent=cs(sel)+fmt(i.l);$('d-chg').innerHTML='<span class="'+cls(i.c)+'">'+(i.c>=0?'▲ ':'▼ ')+fmt(Math.abs(i.c))+' ('+pc(i.pc)+')</span> <span class="sub">today</span>';
  $('ranges').innerHTML=[['1W',5],['1M',22],['3M',66],['6M',130],['1Y',252]].map(function(r){return '<button data-r="'+r[1]+'" class="'+(r[1]===range?'on':'')+'">'+r[0]+'</button>'}).join('');
