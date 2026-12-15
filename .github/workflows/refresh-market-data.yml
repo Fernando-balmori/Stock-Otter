@@ -86,7 +86,7 @@ jobs:
           }
 
           output.updated_at = new Date().toISOString();
-          fs.writeFileSync(file, JSON.stringify(output, null, 2) + '\\n');
+          fs.writeFileSync(file, JSON.stringify(output, null, 2));
           console.log('Published fresh quotes for ' + updated.length + ' symbols.');
           })().catch(error => { console.error(error.message); process.exitCode = 1; });
           NODE
