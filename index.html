@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Stock Otter · Fernando’s Dashboard</title>
+<title>Stock Otter | Market Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <meta name="claude:search" content="Stock Otter is a tabbed stock market dashboard with an otter mascot that welcomes Fernando. It covers about 125 shares across the US, Europe and Asia, including Givaudan, Nestlé, ASML and LVMH. It also has a Saved stocks page, a Tools tab with risk, growth and currency calculators, a stock screener, Bollinger bands and volume overlays, portfolio allocation, shareable links, a compare tool, price alerts, a sector heatmap, top movers, a paper-trading practice portfolio, news with illustrated thumbnails and real analyst price-target snapshots. It has a share search bar, line, bar and candlestick chart modes, the S&P 500 index and about 45 major stocks, with tabs for the dashboard chart, a market table, news, 30 to 90 day predictions and a live tick feed for a chosen share. All data is simulated demo data.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -111,7 +111,7 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
  <div class="sw"><input id="q" placeholder="Search shares, e.g. NVDA, Apple, Givaudan… (press /)" autocomplete="off"><div id="sug"></div></div>
  <button class="tbtn" id="theme">◐ Theme</button>
 </header>
-<div id="market-status" class="card" style="padding:10px 14px;margin:10px 0;font-size:13px"><span id="market-dot" class="dot" style="background:var(--mut);animation:none"></span><b>Market data:</b> <span id="market-label">Demo prices — live data not connected</span><span id="market-updated" class="sub" style="float:right">Not connected</span></div><nav id="nav"></nav>
+<div id="market-status" class="card" style="padding:10px 14px;margin:10px 0;font-size:13px"><span id="market-dot" class="dot" style="background:var(--mut);animation:none"></span><b>Market data:</b> <span id="market-label">Demo mode — live market data is not connected</span><span id="market-updated" class="sub" style="float:right">Not connected</span></div><nav id="nav"></nav>
 
 <section class="pg" id="p-dash">
  <div class="card otter" id="otter"></div><div class="tiles" id="tiles"></div>
@@ -122,19 +122,19 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
 
 <section class="pg" id="p-mkts"><div class="card"><h2>Markets</h2><div class="chips" id="scr"></div><div id="heat"></div><div class="chips" id="secs"></div><div class="tw"><table id="tbl"></table></div></div></section>
 
-<section class="pg" id="p-news"><div class="card"><h2>News &amp; brand updates</h2><div class="chips" id="nchips"></div><div id="news"></div></div></section>
+<section class="pg" id="p-news"><div class="card"><h2>Market headlines · illustrative demo</h2><div class="chips" id="nchips"></div><div id="news"></div></div></section>
 
 <section class="pg" id="p-pred">
  <div class="card"><div class="top"><div><div class="sub" id="p-name"></div><h2 id="p-title" style="margin:0"></h2></div><div class="ctl"><span class="ctb ctl"></span><span class="ctl" id="hz"></span></div></div>
  <canvas id="p-cv"></canvas><div class="stats" id="p-stats"></div><p class="sub" id="p-note" style="font-size:13px"></p></div>
- <div class="card"><h2>Real analyst view: <span id="ps-sym"></span></h2><div id="p-street"></div></div><div class="card"><h2>Model vs Street (shares with real data)</h2><div class="tw"><table id="cmp"></table></div></div>
+ <div class="card"><h2>Analyst reference snapshot: <span id="ps-sym"></span></h2><div id="p-street"></div></div><div class="card"><h2>Model vs reference snapshot</h2><div class="tw"><table id="cmp"></table></div></div>
 <div class="g2"><div class="card"><h2>Most bullish (30 days)</h2><table id="bull"></table></div><div class="card"><h2>Most bearish (30 days)</h2><table id="bear"></table></div></div>
 </section>
 
 <section class="pg" id="p-live">
- <div class="g2"><div class="card"><div class="top"><div><div class="sub"><i class="dot"></i><span id="l-name"></span></div><div class="big" id="l-price"></div><div id="l-chg"></div></div><div class="ctl"><span class="ctb ctl"></span><button id="l-pause">Pause</button></div></div>
+ <div class="g2"><div class="card"><div class="top"><div><div class="sub"><i class="dot"></i><span id="l-name"></span></div><div class="sub" style="font-size:11px">Updates only when connected data is available; otherwise this is demo history.</div><div class="big" id="l-price"></div><div id="l-chg"></div></div><div class="ctl"><span class="ctb ctl"></span><button id="l-pause">Pause</button></div></div>
  <canvas id="l-cv"></canvas><div class="stats" id="l-stats"></div></div>
- <div><div class="card"><h2>Tick tape</h2><div class="log" id="l-log"></div></div><div class="card"><h2>Latest headline</h2><div id="l-news"></div></div></div></div>
+ <div><div class="card"><h2>Price tape</h2><div class="log" id="l-log"></div></div><div class="card"><h2>Latest headline</h2><div id="l-news"></div></div></div></div>
 </section>
 <div id="toast"></div>
 <section class="pg" id="p-cmpr"><div class="card"><div class="top"><div><h2 style="margin:0">Compare shares</h2><div class="sub">Performance rebased to 100. Search a share, then add up to 4.</div></div><div class="ctl" id="cr"></div></div><div class="ctl" style="margin-top:8px" id="cc"></div><canvas id="c-cv"></canvas><div class="tw"><table id="c-t"></table></div></div></section>
@@ -143,7 +143,7 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
 <div class="g2"><div class="card"><h2>Holdings</h2><div class="tw"><table id="pf-t"></table></div></div><div class="card"><h2 id="pf-h"></h2><div class="ctl"><input id="pf-q" class="qi" type="number" min="1" value="10"><button id="pf-buy">Buy</button><button id="pf-sell">Sell</button></div><p class="sub" id="pf-msg">Search any share above, then buy or sell with practice money.</p></div></div>
 <div class="g2" style="grid-template-columns:1fr 1fr"><div class="card"><h2>Allocation</h2><div id="pf-al"></div></div><div class="card"><h2>Trade history</h2><div class="log" id="pf-hist"></div></div></div></section>
 <section class="pg" id="p-tools"><div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><div class="card"><h2>Position size &amp; risk</h2><div class="sub" style="font-size:12px">Prices for <b id="t-cur"></b>. Keep account size and prices in one currency.</div><div class="fr"><span>Account size</span><input id="t-acc" class="qi" type="number" value="10000"></div><div class="fr"><span>Risk per trade (%)</span><input id="t-rk" class="qi" type="number" step="0.1" value="1"></div><div class="fr"><span>Entry price</span><input id="t-en" class="qi" type="number" step="any"></div><div class="fr"><span>Stop-loss price</span><input id="t-st" class="qi" type="number" step="any"></div><div class="fr"><span>Target price</span><input id="t-tg" class="qi" type="number" step="any"></div><div class="stats" id="t-o1"></div></div><div class="card"><h2>Growth &amp; monthly investing</h2><div class="fr"><span>Starting amount</span><input id="t-p0" class="qi" type="number" value="5000"></div><div class="fr"><span>Added each month</span><input id="t-mo" class="qi" type="number" value="200"></div><div class="fr"><span>Yearly return (%)</span><input id="t-r" class="qi" type="number" step="0.1" value="7"></div><div class="fr"><span>Years</span><input id="t-y" class="qi" type="number" value="10"></div><div class="stats" id="t-o2"></div><p class="sub" style="font-size:12px">An illustration with a constant return. Real markets move up and down.</p></div><div class="card"><h2>Currency converter</h2><div class="fr"><span>Amount</span><input id="t-am" class="qi" type="number" value="100"></div><div class="fr"><span>From</span><select id="t-f" class="qi"><option>USD</option><option>CHF</option><option>EUR</option><option>GBP</option></select></div><div class="fr"><span>To</span><select id="t-to" class="qi"><option>USD</option><option selected>CHF</option><option>EUR</option><option>GBP</option></select></div><div class="stats" id="t-o3"></div><p class="sub" style="font-size:12px">Approximate fixed rates, not live.</p></div></div></section>
-<footer>Starting prices for NVDA, AAPL, MSFT, GOOGL, AMZN, TSLA and META, analyst targets and items tagged REAL come from public sources (Dec 8–11, 2026). Prices of the other shares are approximate starting levels (the S&P 500 and Givaudan are from recent real closes), and price history, live ticks, thumbnails and the other headlines are simulated. Forecasts are not financial advice.</footer>
+<footer>Educational demo only. Unless the market-data status above says Connected, displayed prices and historical series are simulated. Headlines are illustrative, analyst figures are reference snapshots that may be stale, and forecasts are uncertain model estimates—not guarantees or trading recommendations. The practice portfolio uses virtual money.</footer>
 </div>
 <script>
 (function(){
