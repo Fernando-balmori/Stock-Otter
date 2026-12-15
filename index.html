@@ -119,6 +119,11 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
  <div class="ctl" style="margin-top:8px"><span class="ctb ctl"></span><button id="star"></button><button id="fc">Forecast: on</button><button id="sma">SMA 20/50: off</button><button id="bbb">Bollinger: off</button><button id="vlb">Volume: off</button></div>
  <canvas id="d-cv"></canvas><div class="stats" id="stats"></div></div>
  <div class="card"><div class="top"><div><h2 style="margin:0">Independent TradingView chart</h2><div class="sub" id="tv-chart-label">Separate market-data chart for selected symbol</div></div><a id="tv-chart-link" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style="color:var(--acc);font-weight:600">Open on TradingView ↗</a></div><div id="tv-chart" style="height:520px;width:100%;margin-top:10px"></div><p class="sub" style="font-size:12px;margin-top:8px">This chart is provided by TradingView and is separate from Stock Otter's built-in historical series and forecasts. Real-time availability depends on exchange permissions; some data may be delayed.</p></div>
+ <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="card"><h2>Company profile</h2><div class="sub" style="font-size:12px;margin-bottom:8px">Company description and industry information from TradingView.</div><div id="tv-profile" style="height:300px;width:100%"></div></div>
+  <div class="card"><h2>Fundamental data</h2><div class="sub" style="font-size:12px;margin-bottom:8px">Financial statements and key company fundamentals, where supported.</div><div id="tv-fundamentals" style="height:420px;width:100%"></div></div>
+ </div>
+ <div class="card"><h2>Technical analysis snapshot</h2><p class="sub" style="font-size:12px">TradingView's technical indicator summary. This is an analytical snapshot, not a buy/sell instruction.</p><div id="tv-technical" style="height:220px;width:100%"></div></div>
  <div class="card" id="movers"></div><div class="card" id="alerts-card"></div>
 </section>
 
@@ -333,6 +338,19 @@ function tvSymbol(s){
  if(s==='DXY')return 'TVC:DXY';
  return (nyse[s]?'NYSE:':'NASDAQ:')+s
 }
+function mountTvWidget(hostId,file,config){
+ var host=$(hostId);if(!host)return;
+ host.innerHTML='<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
+ var script=document.createElement('script');script.type='text/javascript';script.async=true;
+ script.src='https://s3.tradingview.com/external-embedding/'+file;
+ script.text=JSON.stringify(config);host.firstElementChild.appendChild(script)
+}
+function renderTvDetails(s){
+ var sym=tvSymbol(s);
+ mountTvWidget('tv-profile','embed-widget-symbol-profile.js',{width:'100%',height:'100%',colorTheme:'light',isTransparent:true,symbol:sym,locale:'en'});
+ mountTvWidget('tv-fundamentals','embed-widget-financials.js',{colorTheme:'light',isTransparent:true,displayMode:'regular',width:'100%',height:'100%',symbol:sym,locale:'en'});
+ mountTvWidget('tv-technical','embed-widget-technical-analysis.js',{interval:'1D',width:'100%',isTransparent:true,displayMode:'single',height:'100%',symbol:sym,showIntervalTabs:false,locale:'en',colorTheme:'light'});
+}
 function renderTvChart(s){
  var host=$('tv-chart'),sym=tvSymbol(s);
  $('tv-chart-label').textContent='TradingView market chart · '+sym;
@@ -343,7 +361,7 @@ function renderTvChart(s){
  el.text=JSON.stringify({autosize:true,symbol:sym,interval:'D',timezone:'Etc/UTC',theme:'light',style:'1',locale:'en',allow_symbol_change:true,calendar:false,hide_side_toolbar:false,withdateranges:true,details:true,hotlist:false,studies:[],support_host:'https://www.tradingview.com'});
  c.appendChild(el)
 }
-function dash(){var t=M[sel],i=info(sel),a=get(sel),n=range,s=a.slice(-n),f=fcOn?forecast(a,30):[];renderTvChart(sel);
+function dash(){var t=M[sel],i=info(sel),a=get(sel),n=range,s=a.slice(-n),f=fcOn?forecast(a,30):[];renderTvChart(sel);renderTvDetails(sel);
  $('tiles').innerHTML=['SPX'].concat(WL).slice(0,9).map(function(k){var q=info(k),u=q.pc>=0;return '<button class="tile'+(k===sel?' on':'')+(q.pc>=0?' u':' d')+'" data-s="'+k+'"><b>'+k+'</b> <span class="n">'+M[k].n+'</span><div class="p">'+fmt(q.l)+'</div><div class="'+cls(q.pc)+'" style="font-size:13px">'+(u?'▲ ':'▼ ')+pc(q.pc)+'</div></button>'}).join('');
  $('d-name').textContent=t.n+' · '+sel+' · '+t.sec+' · '+t.reg+(t.cur==='USD'?'':' · prices in '+t.cur);$('star').textContent=WL.indexOf(sel)>-1?'★ Saved':'☆ Save';otter();movers();alerts();$('d-price').textContent=cs(sel)+fmt(i.l);$('d-chg').innerHTML='<span class="'+cls(i.c)+'">'+(i.c>=0?'▲ ':'▼ ')+fmt(Math.abs(i.c))+' ('+pc(i.pc)+')</span> <span class="sub">today</span>';
  $('ranges').innerHTML=[['1W',5],['1M',22],['3M',66],['6M',130],['1Y',252]].map(function(r){return '<button data-r="'+r[1]+'" class="'+(r[1]===range?'on':'')+'">'+r[0]+'</button>'}).join('');
