@@ -185,7 +185,7 @@ async function loadRealSymbol(s,withHistory){
   if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
  }catch(err){marketStatus('Not connected · '+err.message+' · Configure the server API key',false)}finally{marketBusy[s]=false}
 }
-function refreshMarket(){var targets=[sel].concat(WL).filter(function(s,i,a){return a.indexOf(s)===i});targets.forEach(function(s){loadRealSymbol(s,!REAL[s])})}
+function refreshMarket(){if(location.hostname==='github.io'||location.hostname.endsWith('.github.io')){marketStatus('Demo mode · GitHub Pages hosts the website, not the Node market-data server',false);return}var targets=[sel].concat(WL).filter(function(s,i,a){return a.indexOf(s)===i});targets.forEach(function(s){loadRealSymbol(s,!REAL[s])})}
 
 function sma(a,n,i){if(i<n-1)return null;var s=0;for(var j=i-n+1;j<=i;j++)s+=a[j];return s/n}
 function rsi(a){var g=0,l=0;for(var i=N-14;i<N;i++){var d=a[i]-a[i-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)}
