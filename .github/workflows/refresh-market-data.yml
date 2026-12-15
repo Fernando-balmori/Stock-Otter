@@ -1,6 +1,9 @@
 name: Refresh personal market quotes
 
 on:
+  push:
+    paths:
+      - '.github/workflows/refresh-market-data.yml'
   schedule:
     - cron: "11 * * * *"
   workflow_dispatch:
