@@ -111,7 +111,7 @@ footer{color:var(--mut);font-size:12px;margin-top:10px;text-align:center}
  <div class="sw"><input id="q" placeholder="Search shares, e.g. NVDA, Apple, Givaudan… (press /)" autocomplete="off"><div id="sug"></div></div>
  <button class="tbtn" id="theme">◐ Theme</button>
 </header>
-<nav id="nav"></nav>
+<div id="market-status" class="card" style="padding:10px 14px;margin:10px 0;font-size:13px"><span id="market-dot" class="dot" style="background:var(--mut);animation:none"></span><b>Market data:</b> <span id="market-label">Demo prices — live data not connected</span><span id="market-updated" class="sub" style="float:right">Not connected</span></div><nav id="nav"></nav>
 
 <section class="pg" id="p-dash">
  <div class="card otter" id="otter"></div><div class="tiles" id="tiles"></div>
@@ -159,13 +159,40 @@ function sv(){try{localStorage.setItem('stockotter',JSON.stringify({w:WL,p:P,a:A
 (function(){var d=new Date();while(days.length<N){if(d.getDay()%6)days.unshift(new Date(d));d.setDate(d.getDate()-1)}})();
 function get(s){if(!D[s]){var t=M[s],r=rng(hash(s)),dr=(r()-.35)*.0016+.0004,a=[100];for(var i=1;i<N;i++)a.push(a[i-1]*Math.exp(dr+t.v*gs(r)+.0004*Math.sin(i/18)));var f=t.p/a[N-1];D[s]=a.map(function(x){return x*f})}return D[s]}
 var $=function(i){return document.getElementById(i)},fmt=function(x){return x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},pc=function(x){return(x>=0?'+':'')+x.toFixed(2)+'%'},cls=function(x){return x>=0?'up':'dn'};
-function info(s){var a=get(s),l=a[N-1],p=a[N-2];return{l:l,c:l-p,pc:(l/p-1)*100}}
+function info(s){var a=get(s),l=a[N-1],p=a[N-2],q=Q[s];if(q){l=q.price;p=q.previous||p}return{l:l,c:l-p,pc:p?(l/p-1)*100:0}}
+var REAL={},OH={},Q={},marketBusy={},lastMarketUpdate=0;
+function marketStatus(msg,ok){var dot=$('market-dot'),label=$('market-label'),updated=$('market-updated');if(dot)dot.style.background=ok?'var(--up)':'var(--mut)';if(label)label.textContent=msg;if(updated)updated.textContent=lastMarketUpdate?'Updated '+new Date(lastMarketUpdate).toLocaleTimeString():'Not connected'}
+function setRealHistory(s,data){
+ var vals=(data.values||[]).slice().sort(function(a,b){return new Date(a.datetime)-new Date(b.datetime)});
+ if(vals.length<60)throw new Error('Not enough historical data returned for '+s);
+ if(vals.length>N)vals=vals.slice(-N);
+ var closes=vals.map(function(v){return +v.close});
+ if(closes.some(function(v){return !Number.isFinite(v)||v<=0}))throw new Error('Invalid historical prices for '+s);
+ var pad=N-closes.length,first=closes[0],arr=new Array(pad).fill(first).concat(closes);
+ var candles=new Array(pad).fill(null).map(function(){return{o:first,h:first,l:first,c:first}});
+ vals.forEach(function(v){candles.push({o:+v.open,h:+v.high,l:+v.low,c:+v.close})});
+ D[s]=arr;OH[s]=candles;REAL[s]=true;vals.forEach(function(v,i){days[pad+i]=new Date(v.datetime+'T12:00:00')});
+}
+async function loadRealSymbol(s,withHistory){
+ if(marketBusy[s])return;marketBusy[s]=true;
+ try{
+  if(withHistory&&!REAL[s]){var hr=await fetch('/api/history?symbol='+encodeURIComponent(s)),hd=await hr.json();if(!hr.ok||hd.status==='error')throw new Error(hd.message||'Historical data unavailable');setRealHistory(s,hd)}
+  var qr=await fetch('/api/quote?symbol='+encodeURIComponent(s)),q=await qr.json();if(!qr.ok||q.status==='error')throw new Error(q.message||'Quote unavailable');
+  var price=+(q.price||q.close),prev=+(q.previous_close||q.previousClose);if(!Number.isFinite(price)||price<=0)throw new Error('Provider returned an invalid quote');
+  if(!D[s])get(s);var old=D[s][N-1];D[s][N-1]=price;M[s].p=price;Q[s]={price:price,previous:prev||D[s][N-2],timestamp:q.timestamp||null};
+  if(s===sel){if(!live.length)resetLive();var now=Date.now();live.push({p:price,t:now});if(live.length>90)live.shift();live.log=live.log||[];live.log.unshift({p:price,t:now,d:price-(Number.isFinite(old)?old:price)});live.log=live.log.slice(0,60)}
+  lastMarketUpdate=Date.now();marketStatus('Connected · Twelve Data quotes · refreshes every 30 seconds',true);
+  if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
+ }catch(err){marketStatus('Not connected · '+err.message+' · Configure the server API key',false)}finally{marketBusy[s]=false}
+}
+function refreshMarket(){var targets=[sel].concat(WL).filter(function(s,i,a){return a.indexOf(s)===i});targets.forEach(function(s){loadRealSymbol(s,!REAL[s])})}
+
 function sma(a,n,i){if(i<n-1)return null;var s=0;for(var j=i-n+1;j<=i;j++)s+=a[j];return s/n}
 function rsi(a){var g=0,l=0;for(var i=N-14;i<N;i++){var d=a[i]-a[i-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)}
 function forecastOld(a,H){var W=60,s=a.slice(-W).map(Math.log),sx=0,sy=0,sxx=0,sxy=0,i;for(i=0;i<W;i++){sx+=i;sy+=s[i];sxx+=i*i;sxy+=i*s[i]}
  var sl=(W*sxy-sx*sy)/(W*sxx-sx*sx),b=(sy-sl*sx)/W,e=0;for(i=0;i<W;i++){var r=s[i]-(b+sl*i);e+=r*r}var sg=Math.sqrt(e/W),adj=Math.log(a[N-1])-(b+sl*(W-1)),o=[];
  for(var h=1;h<=H;h++){var m=b+sl*(W-1+h)+adj,z=1.28*sg*Math.sqrt(h);o.push({m:Math.exp(m),hi:Math.exp(m+z),lo:Math.exp(m-z)})}return o}
-function ohlc(s,len){var a=get(s),o=[],t=M[s].v,r;for(var i=N-len;i<N;i++){r=rng(hash(s)*7+i);var c=a[i],op=a[i-1]*(1+(r()-.5)*t*.4);o.push({o:op,h:Math.max(op,c)*(1+r()*t*.45),l:Math.min(op,c)*(1-r()*t*.45),c:c})}return o}
+function ohlc(s,len){if(OH[s]&&OH[s].length>=len)return OH[s].slice(-len);var a=get(s),o=[],t=M[s].v,r;for(var i=N-len;i<N;i++){r=rng(hash(s)*7+i);var c=a[i],op=a[i-1]*(1+(r()-.5)*t*.4);o.push({o:op,h:Math.max(op,c)*(1+r()*t*.45),l:Math.min(op,c)*(1-r()*t*.45),c:c})}return o}
 function ctb(){return [['line','Line'],['bar','Bar'],['candle','Candles']].map(function(x){return '<button data-ct="'+x[0]+'" class="'+(x[0]===ct?'on':'')+'">'+x[1]+'</button>'}).join('')}
 function dt(k){return k<N?days[k]:new Date(days[N-1].getTime()+(k-N+1)*864e5*1.45)}
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
@@ -216,11 +243,11 @@ function pred(){var a=get(sel),t=M[sel],f=forecast(a,hz),e=f[hz-1],ch=(e.m/a[N-1
  $('hz').innerHTML=[30,60,90].map(function(h){return '<button data-hz="'+h+'" class="'+(h===hz?'on':'')+'">'+h+'d</button>'}).join('');
  chart($('p-cv'),s,f,{cand:ohlc(sel,90),lab:function(k){return dt(N-90+k).toLocaleDateString('en-US',{month:'short',day:'numeric'})}});
  $('p-stats').innerHTML=stat('Current',fmt(a[N-1]))+stat('Target',fmt(e.m))+stat('Expected move',pc(ch))+stat('80% range',fmt(e.lo)+' – '+fmt(e.hi))+stat('RSI (14)',r.toFixed(0));
- $('p-note').textContent='Method: damped 60-session trend, an RSI mean-reversion nudge'+(ST[sel]?' and 45% weight on the real Street target, ':', ')+'with bands from recent volatility. '+(r>70?'RSI looks overbought, so a pullback is plausible. ':r<30?'RSI looks oversold, so a bounce is plausible. ':'RSI is in a normal zone. ')+'The shaded band widens with time because uncertainty grows.';
+ $('p-note').textContent=(REAL[sel]?'Estimate uses connected historical market data. ':'DEMO ESTIMATE — live historical data is not connected for this share. ')+'Statistical trend projection with volatility-based uncertainty'+(ST[sel]?' and a dated analyst-consensus snapshot. ':'. ')+'It is not a reliable prediction or guarantee. The shaded range illustrates uncertainty, which widens over time.';
  var L=U.filter(function(x){return x.s!=='SPX'}).map(function(x){var q=get(x.s);return{s:x.s,n:x.n,ch:(forecast(q,30)[29].m/q[N-1]-1)*100}}).sort(function(p,q){return q.ch-p.ch});
  var row=function(x){return '<tr data-s="'+x.s+'"><td><b>'+x.s+'</b></td><td>'+x.n+'</td><td class="'+cls(x.ch)+'">'+pc(x.ch)+'</td></tr>'};
  $('bull').innerHTML=L.slice(0,6).map(row).join('');$('bear').innerHTML=L.slice(-6).reverse().map(row).join('');streetUI(a,ch)}
-function resetLive(){var a=get(sel),v=M[sel].v*.06,p=a[N-1],o=[],now=Date.now();for(var i=0;i<60;i++){o.unshift({p:p,t:now-i*1000});p/= (1+gs(Math.random)*v)}live=o;live.log=[]}
+function resetLive(){var a=get(sel),o=[],start=Math.max(0,N-60);for(var i=start;i<N;i++)o.push({p:a[i],t:days[i]?days[i].getTime():Date.now()-(N-i)*86400000});live=o;live.log=[]}
 function liveUI(){var o=live,l=o[o.length-1],f=o[0],h=Math.max.apply(0,o.map(function(x){return x.p})),lo=Math.min.apply(0,o.map(function(x){return x.p})),i=info(sel),pre=cs(sel);
  $('l-name').textContent=M[sel].n+' · '+sel+(paused?' (paused)':' · live');$('l-price').textContent=pre+fmt(l.p);$('l-chg').innerHTML='<span class="'+cls(i.pc)+'">'+pc(i.pc)+'</span> <span class="sub">vs previous close</span>';
  $('l-stats').innerHTML=stat('Session high',fmt(h))+stat('Session low',fmt(lo))+stat('Ticks',live.log.length)+stat('Since start',pc((l.p/f.p-1)*100));
@@ -228,7 +255,7 @@ function liveUI(){var o=live,l=o[o.length-1],f=o[0],h=Math.max.apply(0,o.map(fun
  var nw=newsOf(sel);$('l-news').innerHTML=item(nw[Math.floor(Date.now()/8000)%nw.length]);
  var G=null;if(ct!=='line'){G=[];var kk=null;o.forEach(function(x){var key=Math.floor(x.t/4000);if(key!==kk){G.push({o:x.p,h:x.p,l:x.p,c:x.p,t:x.t});kk=key}else{var g=G[G.length-1];g.h=Math.max(g.h,x.p);g.l=Math.min(g.l,x.p);g.c=x.p;g.t=x.t}})}
  chart($('l-cv'),G?G.map(function(k){return k.c}):o.map(function(x){return x.p}),[],{cand:G,lab:function(k){return new Date((G?G[k]:o[k]).t).toLocaleTimeString()}})}
-function tick(){if(paused)return;if(!live.length)resetLive();var l=live[live.length-1],p=l.p*(1+gs(Math.random)*M[sel].v*.06),n=Date.now();live.push({p:p,t:n});if(live.length>90)live.shift();live.log.unshift({p:p,t:n,d:p-l.p});D[sel][N-1]=p;chk();if(tab==='live')liveUI();else if(tab==='dash')dash();else if(tab==='port')pv();else if(tab==='saved')saved()}
+function tick(){if(paused)return;if(!live.length)resetLive();if(tab==='live')liveUI();else if(tab==='dash')dash();else if(tab==='port')pv();else if(tab==='saved')saved()}
 function otter(){var k=sel+tipi,el=$('otter');if(el.dataset.ak===k)return;el.dataset.ak=k;var a=get(sel),i=info(sel),r=rsi(a),ch=(forecast(a,30)[29].m/a[N-1]-1)*100,n=M[sel].n,up=sma(a,20,N-1)>sma(a,50,N-1),
  T=[n+' is '+(i.pc>=0?'up ':'down ')+Math.abs(i.pc).toFixed(2)+'% today. '+(Math.abs(i.pc)>1.5?'Big splash!':'Calm waters.'),
  'RSI is '+r.toFixed(0)+(r>70?', which looks overheated. Careful, the current could turn.':r<30?', which looks oversold. There might be a bounce ahead.':', a comfortable middle zone.'),
@@ -299,11 +326,11 @@ function saved(){var rows=WL.map(function(s){var a=get(s);return{s:s,a:a,i:info(
 var TABS=[['dash','Dashboard'],['saved','Saved'],['mkts','Markets'],['cmpr','Compare'],['news','News'],['pred','Predictions'],['live','Live feed'],['port','Portfolio'],['tools','Tools']];
 function show(t){tab=t;sv();hashSet();$('nav').innerHTML=TABS.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===t?'on':'')+'">'+x[1]+'</button>'}).join('');TABS.forEach(function(x){$('p-'+x[0]).classList.toggle('on',x[0]===t)});
  ({dash:dash,mkts:mkts,news:news,pred:pred,port:port,saved:saved,cmpr:compare,tools:tools,live:function(){if(!live.length)resetLive();liveUI()}})[t]();document.querySelectorAll('.ctb').forEach(function(e){e.innerHTML=ctb()})}
-function pick(s){sel=s;live=[];$('sug').style.display='none';$('q').value='';show(tab==='mkts'||tab==='pred'&&0?'dash':tab)}
+function pick(s){sel=s;live=[];$('sug').style.display='none';$('q').value='';show(tab==='mkts'||tab==='pred'&&0?'dash':tab);loadRealSymbol(s,!REAL[s])}
 document.addEventListener('click',function(e){var t;
  if(t=e.target.closest('[data-rm]')){WL=WL.filter(function(z){return z!==t.dataset.rm});sv();show(tab)}
  else if(t=e.target.closest('[data-t]'))show(t.dataset.t);
- else if(t=e.target.closest('[data-s]')){sel=t.dataset.s;live=[];show(t.dataset.go||(tab==='mkts'?'dash':tab))}
+ else if(t=e.target.closest('[data-s]')){sel=t.dataset.s;live=[];show(t.dataset.go||(tab==='mkts'?'dash':tab));loadRealSymbol(sel,!REAL[sel])}
  else if(t=e.target.closest('[data-r]')){range=+t.dataset.r;dash()}
  else if(t=e.target.closest('[data-sec]')){sec=t.dataset.sec;mkts()}
  else if(t=e.target.closest('[data-k]')){var k=t.dataset.k;sd=sk===k?-sd:1;sk=k;mkts()}
@@ -339,7 +366,7 @@ $('theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme?r
 $('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' · Here’s your market snapshot';
 document.addEventListener('keydown',e=>{var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||e.metaKey||e.ctrlKey)return;if(e.key==='/'){e.preventDefault();$('q').focus()}else if(e.key>='1'&&e.key<='9'&&TABS[e.key-1])show(TABS[e.key-1][0])});
 addEventListener('resize',function(){show(tab)});
-setInterval(tick,1000);var hh=location.hash.slice(1).split('-');if(M[hh[1]])sel=hh[1];show(TABS.some(x=>x[0]===hh[0])?hh[0]:'dash');
+setInterval(tick,1000);var hh=location.hash.slice(1).split('-');if(M[hh[1]])sel=hh[1];show(TABS.some(x=>x[0]===hh[0])?hh[0]:'dash');marketStatus('Connecting to market-data server…',false);refreshMarket();setInterval(refreshMarket,30000);
 })();
 </script>
 </body>
