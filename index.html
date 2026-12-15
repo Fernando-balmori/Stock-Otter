@@ -450,13 +450,17 @@ function mountTvWidget(hostId,file,config){
 }
 function renderTvDetails(s){
  var sym=tvSymbol(s);
- mountTvWidget('tv-profile','embed-widget-symbol-profile.js',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:true,symbol:sym,locale:'en'});
- mountTvWidget('tv-fundamentals','embed-widget-financials.js',{colorTheme:'dark',isTransparent:true,displayMode:'regular',width:'100%',height:'100%',symbol:sym,locale:'en'});
- mountTvWidget('tv-technical','embed-widget-technical-analysis.js',{interval:'1D',width:'100%',isTransparent:true,displayMode:'single',height:'100%',symbol:sym,showIntervalTabs:false,locale:'en',colorTheme:'dark'});
+ // Keep each TradingView iframe alive during normal dashboard redraws.
+ [['tv-profile','embed-widget-symbol-profile.js',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:true,symbol:sym,locale:'en'}],
+  ['tv-fundamentals','embed-widget-financials.js',{colorTheme:'dark',isTransparent:true,displayMode:'regular',width:'100%',height:'100%',symbol:sym,locale:'en'}],
+  ['tv-technical','embed-widget-technical-analysis.js',{interval:'1D',width:'100%',isTransparent:true,displayMode:'single',height:'100%',symbol:sym,showIntervalTabs:false,locale:'en',colorTheme:'dark'}]
+ ].forEach(function(item){var host=$(item[0]);if(!host)return;if(host.dataset.tvSymbol===sym&&host.querySelector('script,iframe'))return;host.dataset.tvSymbol=sym;mountTvWidget(item[0],item[1],item[2])});
 }
 function renderTvChart(s){
  var host=$('tv-chart'),sym=tvSymbol(s);
  $('tv-chart-label').textContent='TradingView market chart · '+sym;
+ if(host.dataset.tvSymbol===sym&&host.querySelector('script,iframe'))return;
+ host.dataset.tvSymbol=sym;
  $('tv-chart-link').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(sym);
  host.innerHTML='<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div><div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Advanced Chart</a> <span class="sub">by TradingView</span></div></div>';
  var c=host.firstElementChild,el=document.createElement('script');
@@ -620,7 +624,11 @@ $('theme').onclick=function(){var r=document.documentElement,next=r.dataset.them
 try{var initialTheme=document.documentElement.dataset.theme||'dark';$('theme').setAttribute('aria-pressed',String(initialTheme==='dark'));var themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=initialTheme==='dark'?'#070b14':'#f3f6fc'}catch(e){}
 $('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' · Here’s your market snapshot';
 document.addEventListener('keydown',e=>{var g=e.target.tagName;if(g==='INPUT'||g==='SELECT'||e.metaKey||e.ctrlKey)return;if(e.key==='/'){e.preventDefault();$('q').focus()}else if(e.key>='1'&&e.key<='9'&&TABS[e.key-1])show(TABS[e.key-1][0])});
-addEventListener('resize',function(){show(tab)});
+var tvResizeFrame=0;
+addEventListener('resize',function(){
+ if(tab!=='dash'||tvResizeFrame)return;
+ tvResizeFrame=requestAnimationFrame(function(){tvResizeFrame=0;dash()});
+});
 setInterval(tick,1000);var hh=location.hash.slice(1).split('-');if(M[hh[1]])sel=hh[1];show(TABS.some(x=>x[0]===hh[0])?hh[0]:'dash');marketStatus('Connecting to market-data server…',false);refreshMarket();setInterval(refreshMarket,30000);
 })();
 </script>
