@@ -365,6 +365,8 @@ function setRealHistory(s,data){
  D[s]=arr;OH[s]=candles;REAL[s]=true;vals.forEach(function(v,i){days[pad+i]=new Date(v.datetime+'T12:00:00')});
 }
 async function loadRealSymbol(s,withHistory){
+ // GitHub Pages is static hosting: use the published quote file, never call Node API routes that do not exist there.
+ if(location.hostname==='github.io'||location.hostname.endsWith('.github.io')){await loadPublishedMarketData();return}
  if(marketBusy[s])return;marketBusy[s]=true;
  try{
   if(withHistory&&!REAL[s]){var hr=await fetch('/api/history?symbol='+encodeURIComponent(s)),hd=await hr.json();if(!hr.ok||hd.status==='error')throw new Error(hd.message||'Historical data unavailable');setRealHistory(s,hd)}
