@@ -259,7 +259,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
   {
    "colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"en","width":"100%","height":"100%",
-   "isTransparent":true,"showSymbolLogo":true,"showFloatingTooltip":false,
+   "isTransparent":false,"showSymbolLogo":true,"showFloatingTooltip":false,
    "tabs":[
     {"title":"Indices","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"NASDAQ:NDX","d":"Nasdaq 100"},{"s":"DJ:DJI","d":"Dow Jones"},{"s":"TVC:DXY","d":"US Dollar Index"}]},
     {"title":"Forex & gold","symbols":[{"s":"FX:EURUSD","d":"EUR/USD"},{"s":"FX:GBPUSD","d":"GBP/USD"},{"s":"OANDA:XAUUSD","d":"Gold / USD"},{"s":"OANDA:USDJPY","d":"USD/JPY"}]},
@@ -276,7 +276,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
    <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
    <div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/heatmap/forex/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Forex heatmap</a> <span class="sub">by TradingView</span></div>
    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-forex-heat-map.js" async>
-   {"width":"100%","height":"100%","currencies":["USD","EUR","GBP","JPY","CHF","AUD","CAD","NZD"],"isTransparent":true,"locale":"en","colorTheme":"dark"}
+   {"width":"100%","height":"100%","currencies":["USD","EUR","GBP","JPY","CHF","AUD","CAD","NZD"],"isTransparent":false,"locale":"en","colorTheme":"dark"}
    </script>
   </div>
  </div>
@@ -286,7 +286,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
    <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
    <div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/heatmap/stock/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Stock heatmap</a> <span class="sub">by TradingView</span></div>
    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
-   {"exchanges":[],"dataSource":"SPX500","grouping":"sector","blockSize":"market_cap_basic","blockColor":"change","locale":"en","symbolUrl":"","colorTheme":"dark","hasTopBar":true,"isTransparent":true,"width":"100%","height":"100%"}
+   {"exchanges":[],"dataSource":"SPX500","grouping":"sector","blockSize":"market_cap_basic","blockColor":"change","locale":"en","symbolUrl":"","colorTheme":"dark","hasTopBar":true,"isTransparent":false,"width":"100%","height":"100%"}
    </script>
   </div>
  </div>
@@ -297,7 +297,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
   <div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/economic-calendar/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Economic calendar</a> <span class="sub">by TradingView</span></div>
   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
-  {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us,eu,gb,jp,cn"}
+  {"colorTheme":"dark","isTransparent":false,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us,eu,gb,jp,cn"}
   </script>
  </div>
 </div></div></div></section>
@@ -310,7 +310,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
   <div class="tradingview-widget-copyright" style="font-size:11px;text-align:center;padding:4px 0"><a href="https://www.tradingview.com/news/" rel="noopener nofollow" target="_blank" style="color:var(--acc)">Market news</a> <span class="sub">by TradingView</span></div>
   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
-  {"feedMode":"all_symbols","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}
+  {"feedMode":"all_symbols","isTransparent":false,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}
   </script>
  </div>
 </div>
@@ -458,9 +458,9 @@ function mountTvWidget(hostId,file,config){
 function renderTvDetails(s){
  var sym=tvSymbol(s);
  // Keep each TradingView iframe alive during normal dashboard redraws.
- [['tv-profile','embed-widget-symbol-profile.js',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:true,symbol:sym,locale:'en'}],
-  ['tv-fundamentals','embed-widget-financials.js',{colorTheme:'dark',isTransparent:true,displayMode:'regular',width:'100%',height:'100%',symbol:sym,locale:'en'}],
-  ['tv-technical','embed-widget-technical-analysis.js',{interval:'1D',width:'100%',isTransparent:true,displayMode:'single',height:'100%',symbol:sym,showIntervalTabs:false,locale:'en',colorTheme:'dark'}]
+ [['tv-profile','embed-widget-symbol-profile.js',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:false,symbol:sym,locale:'en'}],
+  ['tv-fundamentals','embed-widget-financials.js',{colorTheme:'dark',isTransparent:false,displayMode:'regular',width:'100%',height:'100%',symbol:sym,locale:'en'}],
+  ['tv-technical','embed-widget-technical-analysis.js',{interval:'1D',width:'100%',isTransparent:false,displayMode:'single',height:'100%',symbol:sym,showIntervalTabs:false,locale:'en',colorTheme:'dark'}]
  ].forEach(function(item){var host=$(item[0]);if(!host)return;if(host.dataset.tvSymbol===sym&&host.querySelector('script,iframe'))return;host.dataset.tvSymbol=sym;mountTvWidget(item[0],item[1],item[2])});
 }
 function renderTvChart(s){
@@ -591,7 +591,7 @@ var TABS=[['dash','Dashboard'],['saved','Saved'],['mkts','Markets'],['cmpr','Com
 function show(t){tab=t;sv();hashSet();$('nav').innerHTML=TABS.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===t?'on':'')+'">'+x[1]+'</button>'}).join('');TABS.forEach(function(x){$('p-'+x[0]).classList.toggle('on',x[0]===t)});
  ({dash:dash,mkts:mkts,news:news,pred:pred,port:port,saved:saved,cmpr:compare,tools:tools,live:function(){if(!live.length)resetLive();liveUI()}})[t]();document.querySelectorAll('.ctb').forEach(function(e){e.innerHTML=ctb()})}
 function pick(s){sel=s;live=[];$('sug').style.display='none';$('q').value='';show(tab==='mkts'||tab==='pred'&&0?'dash':tab);loadRealSymbol(s,!REAL[s])}
-document.addEventListener('click',function(e){var retry=e.target.closest('[data-tv-retry]');if(retry){var id=retry.dataset.tvRetry;if(id==='tv-chart')renderTvChart(sel);else{var sym=tvSymbol(sel);var defs={'tv-profile':['embed-widget-symbol-profile.js',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:true,symbol:sym,locale:'en'}],'tv-fundamentals':['embed-widget-financials.js',{colorTheme:'dark',isTransparent:true,displayMode:'regular',width:'100%',height:'100%',symbol:sym,locale:'en'}],'tv-technical':['embed-widget-technical-analysis.js',{interval:'1D',width:'100%',isTransparent:true,displayMode:'single',height:'100%',symbol:sym,showIntervalTabs:false,locale:'en',colorTheme:'dark'}]};if(defs[id]){var host=$(id);host.dataset.tvSymbol=sym;mountTvWidget(id,defs[id][0],defs[id][1])}}return}var t;
+document.addEventListener('click',function(e){var retry=e.target.closest('[data-tv-retry]');if(retry){var id=retry.dataset.tvRetry;if(id==='tv-chart')renderTvChart(sel);else{var sym=tvSymbol(sel);var defs={'tv-profile':['embed-widget-symbol-profile.js',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:false,symbol:sym,locale:'en'}],'tv-fundamentals':['embed-widget-financials.js',{colorTheme:'dark',isTransparent:false,displayMode:'regular',width:'100%',height:'100%',symbol:sym,locale:'en'}],'tv-technical':['embed-widget-technical-analysis.js',{interval:'1D',width:'100%',isTransparent:false,displayMode:'single',height:'100%',symbol:sym,showIntervalTabs:false,locale:'en',colorTheme:'dark'}]};if(defs[id]){var host=$(id);host.dataset.tvSymbol=sym;mountTvWidget(id,defs[id][0],defs[id][1])}}return}var t;
  if(t=e.target.closest('[data-rm]')){WL=WL.filter(function(z){return z!==t.dataset.rm});sv();show(tab)}
  else if(t=e.target.closest('[data-t]'))show(t.dataset.t);
  else if(t=e.target.closest('[data-s]')){sel=t.dataset.s;live=[];show(t.dataset.go||(tab==='mkts'?'dash':tab));loadRealSymbol(sel,!REAL[sel])}
