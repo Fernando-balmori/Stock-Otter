@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import ActionSearchBar from "./components/kokonutui/action-search-bar";
 import {
   Activity, ArrowUpRight, Bell, Bookmark, CandlestickChart, ChevronDown,
   Command, Compass, LayoutDashboard, LineChart, Menu, Search, Settings2,
@@ -12,6 +13,15 @@ const nav = [
   ["Watchlist", Bookmark],
   ["Compare", Activity],
   ["Practice portfolio", Wallet],
+];
+
+const commandItems = [
+  { id: "overview", label: "Open overview", group: "Navigate", keywords: ["home", "dashboard"], shortcut: ["O"], icon: <LayoutDashboard size={16}/> },
+  { id: "markets", label: "Browse markets", group: "Navigate", keywords: ["stocks", "quotes", "market"], shortcut: ["M"], icon: <CandlestickChart size={16}/> },
+  { id: "watchlist", label: "Open watchlist", group: "Navigate", keywords: ["saved", "favourites"], icon: <Bookmark size={16}/> },
+  { id: "compare", label: "Compare stocks", group: "Navigate", keywords: ["comparison"], icon: <Activity size={16}/> },
+  { id: "portfolio", label: "Practice portfolio", group: "Navigate", keywords: ["paper", "virtual", "holdings"], icon: <Wallet size={16}/> },
+  { id: "terminal", label: "Open classic terminal", group: "Actions", keywords: ["charts", "screener", "news", "alerts"], shortcut: ["↵"], icon: <LineChart size={16}/> },
 ];
 
 const stats = [
@@ -56,7 +66,18 @@ export default function App() {
             <button className="icon-button mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={19}/></button>
             <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><b>{active}</b></div>
             <div className="top-actions">
-              <button className="search-trigger" onClick={() => { setClassic(true); document.getElementById("classic-dashboard")?.scrollIntoView({behavior:"smooth"}); }}><Search size={16}/><span>Search markets</span><kbd>⌘ K</kbd></button>
+              <div className="palette-slot"><ActionSearchBar
+                items={commandItems}
+                shortcut={true}
+                label="Search Stock Otter"
+                placeholder="Search markets, pages and actions…"
+                onSelect={(item) => {
+                  const sections = { overview: "Overview", markets: "Markets", watchlist: "Watchlist", compare: "Compare", portfolio: "Practice portfolio", terminal: active };
+                  setActive(sections[item.id] || "Overview");
+                  setClassic(true);
+                  document.getElementById("classic-dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              /></div>
               <button className="icon-button" aria-label="Notifications"><Bell size={18}/></button>
               <div className="avatar avatar-small">SO</div>
             </div>
