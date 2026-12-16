@@ -38,9 +38,10 @@ jobs:
             throw new Error('Add TWELVE_DATA_API_KEY under repository Actions secrets.');
           }
 
-          // Keep the first pass to the main US symbols used across the dashboard.
-          // Eight calls per hourly run stays comfortably below the free daily allowance.
-          const symbols = ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA', 'META', 'AMD'];
+          // Twenty widely followed US-listed companies already supported by the dashboard.
+          // Twenty quote calls per hourly run = 480 calls/day, within the 800-credit daily free allowance.
+          // The 8-second spacing also stays within the provider's per-minute request limit.
+          const symbols = ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA', 'META', 'AMD', 'AVGO', 'NFLX', 'INTC', 'ORCL', 'CRM', 'ADBE', 'CSCO', 'QCOM', 'IBM', 'PLTR', 'SNOW', 'SHOP'];
           const file = 'market-data.json';
           let output = { provider: 'Twelve Data', updated_at: null, quotes: {} };
 
