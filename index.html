@@ -390,7 +390,7 @@ async function loadRealSymbol(s,withHistory){
   if(withHistory&&!REAL[s]){var hr=await fetch('/api/history?symbol='+encodeURIComponent(s)),hd=await hr.json();if(!hr.ok||hd.status==='error')throw new Error(hd.message||'Historical data unavailable');setRealHistory(s,hd)}
   var qr=await fetch('/api/quote?symbol='+encodeURIComponent(s)),q=await qr.json();if(!qr.ok||q.status==='error')throw new Error(q.message||'Quote unavailable');
   var price=+(q.price||q.close),prev=+(q.previous_close||q.previousClose);if(!Number.isFinite(price)||price<=0)throw new Error('Provider returned an invalid quote');
-  if(!D[s])get(s);var old=D[s][N-1];D[s][N-1]=price;M[s].p=price;Q[s]={price:price,previous:prev||D[s][N-2],timestamp:q.timestamp||null};
+  if(!D[s])get(s);var old=D[s][N-1];D[s][N-1]=price;M[s].p=price;Q[s]={price:price,previous:prev||D[s][N-2],timestamp:q.timestamp||null};checkPriceAlerts();
   if(s===sel){if(!live.length)resetLive();var now=Date.now();live.push({p:price,t:now});if(live.length>90)live.shift();live.log=live.log||[];live.log.unshift({p:price,t:now,d:price-(Number.isFinite(old)?old:price)});live.log=live.log.slice(0,60)}
   lastMarketUpdate=Date.now();marketStatus('Connected · Twelve Data quotes · refreshes every 30 seconds',true);
   if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
@@ -412,7 +412,7 @@ async function loadPublishedMarketData(){
    count++;
   });
   if(!count)throw new Error('No valid quotes published yet');
-  lastMarketUpdate=stamp;
+  lastMarketUpdate=stamp;checkPriceAlerts();
   var ageMs=Math.max(0,Date.now()-stamp),ageMin=Math.floor(ageMs/60000),ageLabel=ageMin<1?'just now':ageMin<60?ageMin+'m ago':Math.floor(ageMin/60)+'h '+(ageMin%60)+'m ago',stale=ageMs>90*60*1000;
   marketStatus('Twelve Data · '+count+' real quotes · published '+ageLabel+(stale?' · STALE DATA':'')+' · other symbols and chart history remain simulated',true,stale);
   if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
@@ -563,8 +563,21 @@ var CS={USD:'$',CHF:'CHF ',EUR:'€',GBP:'£'},FX={USD:1,CHF:1.25,EUR:1.17,GBP:1
 var TQ=[];
 function toast(m,keep){var t=$('toast');TQ.push(m);TQ=TQ.slice(-4);t.innerHTML='<div class="tb"><div><b>Otter says:</b></div>'+TQ.map(x=>'<div>'+x+'</div>').join('')+'<button data-tx="1">Got it</button></div><div class="to">🦦</div>';t.style.display='flex';clearTimeout(toast.h);if(keep)toast.k=1;if(!toast.k)toast.h=setTimeout(toastOff,6000)}
 function toastOff(){TQ=[];toast.k=0;$('toast').style.display='none'}
+function checkPriceAlerts(){
+ var changed=false,remaining=[];
+ AL.forEach(function(a){
+  var q=Q[a.s];if(!q||!Number.isFinite(q.price)){remaining.push(a);return}
+  var price=q.price;
+  if(!Number.isFinite(a.last)){a.last=price;changed=true;remaining.push(a);return}
+  var crossed=a.d==='up'?(a.last<a.p&&price>=a.p):(a.last>a.p&&price<=a.p);
+  a.last=price;changed=true;
+  if(crossed){toast('🔔 '+a.s+(a.d==='up'?' crossed above ':' crossed below ')+cs(a.s)+fmt(a.p)+' (quote '+cs(a.s)+fmt(price)+')',1);return}
+  remaining.push(a)
+ });
+ if(changed||remaining.length!==AL.length){AL=remaining;sv();if(tab==='dash')alerts()}
+}
 function chk(){WL.concat(AL.map(a=>a.s)).forEach(s=>{if(s!==sel){var a=get(s);a[N-1]*=1+gs(Math.random)*M[s].v*.03}});var f=0;AL=AL.filter(a=>{var p=info(a.s).l;if(a.d==='up'?p>=a.p:p<=a.p){toast('🔔 '+a.s+(a.d==='up'?' rose above ':' fell below ')+cs(a.s)+fmt(a.p)+' (now '+cs(a.s)+fmt(p)+')',1);f=1;return false}return true});if(f)sv()}
-function alerts(){var c=$('alerts-card'),k=sel+JSON.stringify(AL);if(!c||c.dataset.ak===k)return;c.dataset.ak=k;c.innerHTML='<h2>Price alerts</h2><div class="ctl"><span class="sub">Tell me when '+sel+'</span><select id="al-d" class="qi" style="width:auto"><option value="up">rises above</option><option value="dn">falls below</option></select><input id="al-p" class="qi" type="number" step="any" style="width:120px" placeholder="'+fmt(info(sel).l)+'"><button data-aladd="1">Set alert</button></div>'+(AL.length?AL.map((a,i)=>'<div class="item" style="padding:6px 10px;margin:6px 0 0;align-items:center;justify-content:space-between"><span><b>'+a.s+'</b> '+(a.d==='up'?'rises above ':'falls below ')+cs(a.s)+fmt(a.p)+'</span><button data-alrm="'+i+'">Remove</button></div>').join(''):'<p class="sub" style="font-size:13px">No alerts yet. Alerts fire while this page is open.</p>')}
+function alerts(){var c=$('alerts-card'),k=sel+JSON.stringify(AL);if(!c||c.dataset.ak===k)return;c.dataset.ak=k;c.innerHTML='<h2>Price alerts</h2><div class="ctl"><span class="sub">Tell me when '+sel+'</span><select id="al-d" class="qi" style="width:auto"><option value="up">rises above</option><option value="dn">falls below</option></select><input id="al-p" class="qi" type="number" step="any" style="width:120px" placeholder="'+fmt(info(sel).l)+'"><button data-aladd="1">Set alert</button></div>'+(AL.length?AL.map((a,i)=>'<div class="item" style="padding:6px 10px;margin:6px 0 0;align-items:center;justify-content:space-between"><span><b>'+a.s+'</b> '+(a.d==='up'?'rises above ':'falls below ')+cs(a.s)+fmt(a.p)+'</span><button data-alrm="'+i+'">Remove</button></div>').join(''):'<p class="sub" style="font-size:13px">No alerts yet. Alerts check connected real quotes while this page is open; demo-only symbols cannot trigger them.</p>')}
 function movers(){var r=U.filter(t=>t.s!=='SPX').map(t=>({t:t,p:info(t.s).pc})).sort((a,b)=>b.p-a.p),row=x=>'<div data-s="'+x.t.s+'" style="display:flex;justify-content:space-between;padding:4px 0;cursor:pointer"><span><b>'+x.t.s+'</b> <span class="n">'+x.t.n+'</span></span><span class="'+cls(x.p)+'">'+pc(x.p)+'</span></div>';$('movers').innerHTML=breadth(r)+'<div class="g2" style="grid-template-columns:1fr 1fr;margin-top:12px"><div><h2>Top gainers today</h2>'+r.slice(0,5).map(row).join('')+'</div><div><h2>Top losers today</h2>'+r.slice(-5).reverse().map(row).join('')+'</div></div>'}
 function heat(){var g={};U.filter(t=>t.s!=='SPX'&&(sec==='All'||t.sec===sec||t.reg===sec)).forEach(t=>{(g[t.sec]=g[t.sec]||[]).push(t)});$('heat').innerHTML=Object.keys(g).map(k=>'<div class="sub" style="margin:8px 0 4px;font-size:12px">'+k+'</div><div style="display:flex;flex-wrap:wrap;gap:3px">'+g[k].map(t=>{var p=info(t.s).pc,a=Math.min(85,Math.abs(p)*22+10);return '<div data-s="'+t.s+'" title="'+t.n+' '+pc(p)+'" style="cursor:pointer;width:58px;padding:5px 2px;border-radius:6px;text-align:center;font-size:11px;background:color-mix(in srgb,var('+(p>=0?'--up':'--dn')+') '+a+'%,var(--card))"><b>'+t.s+'</b><br>'+pc(p)+'</div>'}).join('')+'</div>').join('')}
 var CC=['#4f8ef7','#f59e0b','#10b981','#e11d48'];
@@ -646,7 +659,7 @@ function pick(s){sel=s;live=[];$('sug').style.display='none';$('q').value='';sho
  else if(t=e.target.closest('[data-cr]')){cr=+t.dataset.cr;compare()}
  else if(t=e.target.closest('[data-crm]')){CMP=CMP.filter(z=>z!==t.dataset.crm);compare()}
  else if(t=e.target.closest('[data-cadd]')){if(CMP.length<4&&CMP.indexOf(sel)<0)CMP.push(sel);compare()}
- else if(t=e.target.closest('[data-aladd]')){var av=+$('al-p').value;if(av>0){AL.push({s:sel,p:av,d:$('al-d').value});sv();show(tab)}else toast('Enter a price for the alert first')}
+ else if(t=e.target.closest('[data-aladd]')){var av=+$('al-p').value;if(av>0){AL.push({s:sel,p:av,d:$('al-d').value,last:Q[sel]?Q[sel].price:null});sv();show(tab)}else toast('Enter a price for the alert first')}
  else if(t=e.target.closest('[data-alrm]')){AL.splice(+t.dataset.alrm,1);sv();show(tab)}
  else if(t=e.target.closest('[data-pick]'))pick(t.dataset.pick);
  if(!e.target.closest('.sw'))$('sug').style.display='none'});
