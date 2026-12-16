@@ -33,8 +33,10 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Include latest market data
-        run: cp market-data.json frontend/public/market-data.json
+      - name: Include static dashboard assets
+        run: |
+          cp market-data.json frontend/public/market-data.json
+          cp legacy.html frontend/public/legacy.html
       - name: Build React workspace
         run: npm run build
       - name: Upload Pages artifact
