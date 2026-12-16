@@ -41,6 +41,8 @@ jobs:
           // Keep the existing eight-symbol personal quote refresh until the data licence
           // explicitly permits display on a publicly accessible website.
           const symbols = ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA', 'META', 'AMD'];
+          // Never retain symbols outside the currently permitted personal quote set.
+          // (The free Basic data is not licensed for public display beyond internal use.)
           const file = 'market-data.json';
           let output = { provider: 'Twelve Data', updated_at: null, quotes: {} };
 
@@ -50,6 +52,7 @@ jobs:
               if (previous && previous.quotes) output.quotes = previous.quotes;
             } catch (_) {}
           }
+          output.quotes = Object.fromEntries(Object.entries(output.quotes).filter(([symbol]) => symbols.includes(symbol)));
 
           for (let i = 0; i < symbols.length; i++) {
             const symbol = symbols[i];
