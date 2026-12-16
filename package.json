@@ -5,9 +5,9 @@
   "description": "Stock Otter market dashboard — React migration",
   "scripts": {
     "start": "node server.js",
-    "dev": "vite --config frontend/vite.config.mjs --host 0.0.0.0",
-    "build": "vite build --config frontend/vite.config.mjs",
-    "preview": "vite preview --config frontend/vite.config.mjs --host 0.0.0.0",
+    "dev": "vite --config frontend/vite.config.js --host 0.0.0.0",
+    "build": "vite build --config frontend/vite.config.js",
+    "preview": "vite preview --config frontend/vite.config.js --host 0.0.0.0",
     "test": "node --test"
   },
   "engines": {
