@@ -6,11 +6,15 @@ on:
     paths:
       - 'index.html'
       - 'server.js'
+      - 'package.json'
+      - 'test/**'
       - '.github/workflows/ci.yml'
   pull_request:
     paths:
       - 'index.html'
       - 'server.js'
+      - 'package.json'
+      - 'test/**'
       - '.github/workflows/ci.yml'
   workflow_dispatch:
 
@@ -29,6 +33,8 @@ jobs:
           node-version: 20
       - name: Check server JavaScript syntax
         run: node --check server.js
+      - name: Test market-data server routes and limits
+        run: npm test
       - name: Check dashboard structure, references and JavaScript
         run: |
           node <<'NODE'
