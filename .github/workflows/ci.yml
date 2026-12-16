@@ -37,6 +37,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Prepare static market data
+        run: cp market-data.json frontend/public/market-data.json
       - name: Build React frontend
         run: npm run build
       - name: Check server JavaScript syntax
