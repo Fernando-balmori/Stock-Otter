@@ -390,8 +390,8 @@ async function loadRealSymbol(s,withHistory){
   if(withHistory&&!REAL[s]){var hr=await fetch('/api/history?symbol='+encodeURIComponent(s)),hd=await hr.json();if(!hr.ok||hd.status==='error')throw new Error(hd.message||'Historical data unavailable');setRealHistory(s,hd)}
   var qr=await fetch('/api/quote?symbol='+encodeURIComponent(s)),q=await qr.json();if(!qr.ok||q.status==='error')throw new Error(q.message||'Quote unavailable');
   var price=+(q.price||q.close),prev=+(q.previous_close||q.previousClose);if(!Number.isFinite(price)||price<=0)throw new Error('Provider returned an invalid quote');
-  if(!D[s])get(s);var old=D[s][N-1];D[s][N-1]=price;M[s].p=price;Q[s]={price:price,previous:prev||D[s][N-2],timestamp:q.timestamp||null};checkPriceAlerts();
-  if(s===sel){if(!live.length)resetLive();var now=Date.now();live.push({p:price,t:now});if(live.length>90)live.shift();live.log=live.log||[];live.log.unshift({p:price,t:now,d:price-(Number.isFinite(old)?old:price)});live.log=live.log.slice(0,60)}
+  if(!D[s])get(s);D[s][N-1]=price;M[s].p=price;var priorQuote=Q[s];Q[s]={price:price,previous:prev||D[s][N-2],timestamp:q.timestamp||null};checkPriceAlerts();
+  if(s===sel){if(!live.length)resetLive();var now=Date.now();live.log=live.log||[];if(!priorQuote){live[live.length-1]={p:price,t:now}}else if(priorQuote.price!==price){live.push({p:price,t:now});if(live.length>90)live.shift();live.log.unshift({p:price,t:now,d:price-priorQuote.price});live.log=live.log.slice(0,60)}else{live[live.length-1]={p:price,t:now}}}
   lastMarketUpdate=Date.now();marketStatus('Connected · Twelve Data quotes · refreshes every 30 seconds',true);
   if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
  }catch(err){marketStatus('Not connected · '+err.message+' · Configure the server API key',false)}finally{marketBusy[s]=false}
@@ -404,11 +404,12 @@ async function loadPublishedMarketData(){
   var data=await response.json(),quotes=data.quotes||{},count=0,stamp=Date.parse(data.updated_at)||Date.now();
   Object.keys(quotes).forEach(function(sym){
    if(!M[sym])return;
-   var q=quotes[sym],price=Number(q.price),prev=Number(q.previous_close);
+   var q=quotes[sym],price=Number(q.price),prev=Number(q.previous_close),priorQuote=Q[sym];
    if(!Number.isFinite(price)||price<=0)return;
    if(!D[sym])get(sym);
    D[sym][N-1]=price;M[sym].p=price;
    Q[sym]={price:price,previous:Number.isFinite(prev)&&prev>0?prev:D[sym][N-2],timestamp:q.timestamp||data.updated_at||null};
+   if(sym===sel){if(!live.length)resetLive();var quoteTime=Date.parse(q.retrieved_at)||Date.now();live.log=live.log||[];if(!priorQuote){live[live.length-1]={p:price,t:quoteTime}}else if(priorQuote.price!==price){live.push({p:price,t:quoteTime});if(live.length>90)live.shift();live.log.unshift({p:price,t:quoteTime,d:price-priorQuote.price});live.log=live.log.slice(0,60)}else{live[live.length-1]={p:price,t:quoteTime}}}
    count++;
   });
   if(!count)throw new Error('No valid quotes published yet');
@@ -531,12 +532,11 @@ function pred(){var a=get(sel),t=M[sel],f=forecast(a,hz),e=f[hz-1],ch=(e.m/a[N-1
 function resetLive(){var a=get(sel),o=[],start=Math.max(0,N-60);for(var i=start;i<N;i++)o.push({p:a[i],t:days[i]?days[i].getTime():Date.now()-(N-i)*86400000});live=o;live.log=[]}
 function liveUI(){var o=live,l=o[o.length-1],f=o[0],h=Math.max.apply(0,o.map(function(x){return x.p})),lo=Math.min.apply(0,o.map(function(x){return x.p})),i=info(sel),pre=cs(sel);
  $('l-name').textContent=M[sel].n+' · '+sel+(paused?' (paused)':(REAL[sel]?' · connected quote':' · demo history'));$('l-price').textContent=pre+fmt(l.p);$('l-chg').innerHTML='<span class="'+cls(i.pc)+'">'+pc(i.pc)+'</span> <span class="sub">vs previous close</span>';
- $('l-stats').innerHTML=stat('Session high',fmt(h))+stat('Session low',fmt(lo))+stat('Ticks',live.log.length)+stat('Since start',pc((l.p/f.p-1)*100));
- $('l-log').innerHTML=live.log.slice(0,25).map(function(x){return '<div><span class="sub">'+new Date(x.t).toLocaleTimeString()+'</span><b>'+fmt(x.p)+'</b><span class="'+cls(x.d)+'">'+(x.d>=0?'▲':'▼')+' '+Math.abs(x.d).toFixed(2)+'</span></div>'}).join('')||'<span class="sub">Waiting for ticks…</span>';
+ $('l-stats').innerHTML=stat('Window high',fmt(h))+stat('Window low',fmt(lo))+stat('Quote updates',live.log.length)+stat('Window move',pc((l.p/f.p-1)*100));
+ $('l-log').innerHTML=live.log.slice(0,25).map(function(x){return '<div><span class="sub">'+new Date(x.t).toLocaleTimeString()+'</span><b>'+fmt(x.p)+'</b><span class="'+cls(x.d)+'">'+(x.d>=0?'▲':'▼')+' '+Math.abs(x.d).toFixed(2)+'</span></div>'}).join('')||'<span class="sub">Waiting for a connected quote update…</span>';
  var nw=newsOf(sel);$('l-news').innerHTML=item(nw[Math.floor(Date.now()/8000)%nw.length]);
  var G=null;if(ct!=='line'){G=[];var kk=null;o.forEach(function(x){var key=Math.floor(x.t/4000);if(key!==kk){G.push({o:x.p,h:x.p,l:x.p,c:x.p,t:x.t});kk=key}else{var g=G[G.length-1];g.h=Math.max(g.h,x.p);g.l=Math.min(g.l,x.p);g.c=x.p;g.t=x.t}})}
  chart($('l-cv'),G?G.map(function(k){return k.c}):o.map(function(x){return x.p}),[],{cand:G,lab:function(k){return new Date((G?G[k]:o[k]).t).toLocaleTimeString()}})}
-function tick(){if(paused)return;if(!live.length)resetLive();if(tab==='live')liveUI();else if(tab==='dash')dash();else if(tab==='port')pv();else if(tab==='saved')saved()}
 function otter(){var k=sel+tipi,el=$('otter');if(el.dataset.ak===k)return;el.dataset.ak=k;var a=get(sel),i=info(sel),r=rsi(a),ch=(forecast(a,30)[29].m/a[N-1]-1)*100,n=M[sel].n,up=sma(a,20,N-1)>sma(a,50,N-1),
  T=[n+' is '+(i.pc>=0?'up ':'down ')+Math.abs(i.pc).toFixed(2)+'% today. '+(Math.abs(i.pc)>1.5?'Big splash!':'Calm waters.'),
  'RSI is '+r.toFixed(0)+(r>70?', which looks overheated. Careful, the current could turn.':r<30?', which looks oversold. There might be a bounce ahead.':', a comfortable middle zone.'),
@@ -693,7 +693,7 @@ addEventListener('resize',function(){
  if(tab!=='dash'||tvResizeFrame)return;
  tvResizeFrame=requestAnimationFrame(function(){tvResizeFrame=0;dash()});
 });
-setInterval(tick,1000);var hh=location.hash.slice(1).split('-');if(M[hh[1]])sel=hh[1];show(TABS.some(x=>x[0]===hh[0])?hh[0]:'dash');marketStatus('Connecting to market-data server…',false);refreshMarket();setInterval(refreshMarket,30000);
+var hh=location.hash.slice(1).split('-');if(M[hh[1]])sel=hh[1];show(TABS.some(x=>x[0]===hh[0])?hh[0]:'dash');marketStatus('Connecting to market-data server…',false);refreshMarket();setInterval(refreshMarket,30000);
 })();
 </script>
 </body>
