@@ -75,7 +75,7 @@ export default function App() {
             <div className="section-heading"><div><div className="eyebrow">YOUR TERMINAL</div><h2>Market dashboard</h2></div><span className="status-pill"><span className="status-dot"/> Classic dashboard preserved</span></div>
             <motion.section id="classic-dashboard" className="classic-frame" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.2,duration:.45}}>
               <div className="frame-toolbar"><div className="frame-dots"><i/><i/><i/></div><span>Stock Otter · Existing market terminal</span><button onClick={() => setClassic(!classic)}>{classic ? "Collapse" : "Expand"} <ChevronDown size={14}/></button></div>
-              {classic && <iframe title="Stock Otter classic market dashboard" src="../legacy.html" loading="eager" />}
+              {classic && <iframe title="Stock Otter classic market dashboard" src="./legacy.html" loading="eager" />}
               {!classic && <div className="frame-collapsed"><LineChart size={24}/><b>Your existing market dashboard is safely preserved.</b><span>Expand to access charts, screeners, news, alerts and your practice portfolio.</span><button className="primary-button" onClick={() => setClassic(true)}>Expand dashboard</button></div>}
             </motion.section>
             <footer className="footer-note"><ShieldCheck size={14}/> Educational market workspace. Some symbols and historical series are simulated; check the data labels in the classic terminal.</footer>
