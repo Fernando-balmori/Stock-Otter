@@ -50,7 +50,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('legacy.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
             .map(match => match[1]).filter(source => source.includes('(function(){'));
           if (scripts.length !== 1) throw new Error('Expected one main dashboard script; found ' + scripts.length);
           fs.writeFileSync('/tmp/stock-otter-dashboard.js', scripts[0]);
@@ -61,13 +61,13 @@ jobs:
           const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map(match => match[1]);
           const brokenAnchors = [...new Set(anchors.filter(id => !idSet.has(id)))];
           if (brokenAnchors.length) throw new Error('Broken in-page links: ' + brokenAnchors.join(', '));
-          const selectors = [...html.matchAll(/\\$\\(["']([^"']+)["']\\)/g)].map(match => match[1]);
+          const selectors = [...html.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]);
           const missingSelectors = [...new Set(selectors.filter(id => !idSet.has(id)))];
           if (missingSelectors.length) throw new Error('JavaScript references missing HTML IDs: ' + missingSelectors.join(', '));
           const end = html.toLowerCase().lastIndexOf('</html>');
           if (end < 0 || html.slice(end + 7).trim()) throw new Error('Unexpected content after the closing </html> tag.');
           if ((html.match(/<!doctype html>/gi) || []).length !== 1) throw new Error('Expected exactly one HTML doctype.');
-          if ((html.match(/<html[\\s>]/gi) || []).length !== 1) throw new Error('Expected exactly one html root element.');
+          if ((html.match(/<html[\s>]/gi) || []).length !== 1) throw new Error('Expected exactly one html root element.');
           console.log('Legacy dashboard checks passed: ' + ids.length + ' IDs, ' + selectors.length + ' DOM selectors.');
           NODE
           node --check /tmp/stock-otter-dashboard.js
