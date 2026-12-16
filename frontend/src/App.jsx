@@ -1,108 +1,45 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import ActionSearchBar from "./components/kokonutui/action-search-bar";
-import {
-  Activity, ArrowUpRight, Bell, Bookmark, CandlestickChart, ChevronDown,
-  Command, Compass, LayoutDashboard, LineChart, Menu, Search, Settings2,
-  ShieldCheck, Sparkles, Star, TrendingUp, Wallet, X
-} from "lucide-react";
+import WidgetGrid from "./components/kokonutui/bento-grid";
+import { Activity, ArrowDownRight, ArrowUpRight, Bell, Bookmark, CandlestickChart, ChevronDown, Command, Compass, ExternalLink, LayoutDashboard, LineChart, Menu, RefreshCw, Settings2, ShieldCheck, Sparkles, TrendingUp, Wallet, X, Zap } from "lucide-react";
 
-const nav = [
-  ["Overview", LayoutDashboard],
-  ["Markets", CandlestickChart],
-  ["Watchlist", Bookmark],
-  ["Compare", Activity],
-  ["Practice portfolio", Wallet],
-];
+const nav = [["Overview",LayoutDashboard],["Markets",CandlestickChart],["Watchlist",Bookmark],["Compare",Activity],["Practice portfolio",Wallet]];
+const symbols=["NVDA","AAPL","MSFT","GOOGL","AMZN","TSLA","META","AMD"];
+const labels={NVDA:"NVIDIA",AAPL:"Apple",MSFT:"Microsoft",GOOGL:"Alphabet",AMZN:"Amazon",TSLA:"Tesla",META:"Meta",AMD:"AMD"};
+const money=v=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(v);
+const pct=q=>q&&Number.isFinite(q.price)&&Number.isFinite(q.previous_close)&&q.previous_close?((q.price-q.previous_close)/q.previous_close)*100:null;
+function Change({value}){if(value===null||value===undefined)return <span className="change-flat">—</span>;return <span className={value>=0?"change-up":"change-down"}>{value>=0?<ArrowUpRight size={13}/>:<ArrowDownRight size={13}/>} {value>=0?"+":""}{value.toFixed(2)}%</span>;}
 
-const commandItems = [
-  { id: "overview", label: "Open overview", group: "Navigate", keywords: ["home", "dashboard"], shortcut: ["O"], icon: <LayoutDashboard size={16}/> },
-  { id: "markets", label: "Browse markets", group: "Navigate", keywords: ["stocks", "quotes", "market"], shortcut: ["M"], icon: <CandlestickChart size={16}/> },
-  { id: "watchlist", label: "Open watchlist", group: "Navigate", keywords: ["saved", "favourites"], icon: <Bookmark size={16}/> },
-  { id: "compare", label: "Compare stocks", group: "Navigate", keywords: ["comparison"], icon: <Activity size={16}/> },
-  { id: "portfolio", label: "Practice portfolio", group: "Navigate", keywords: ["paper", "virtual", "holdings"], icon: <Wallet size={16}/> },
-  { id: "terminal", label: "Open classic terminal", group: "Actions", keywords: ["charts", "screener", "news", "alerts"], shortcut: ["↵"], icon: <LineChart size={16}/> },
-];
-
-const stats = [
-  { label: "Market breadth", value: "—", note: "Awaiting live dashboard data", icon: Activity },
-  { label: "Watchlist", value: "Saved locally", note: "Your existing saved symbols stay in the legacy app", icon: Star },
-  { label: "Market status", value: "Connected in classic app", note: "Quote coverage and freshness are disclosed there", icon: ShieldCheck },
-];
-
-export default function App() {
-  const [active, setActive] = useState("Overview");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [classic, setClassic] = useState(true);
-
-  return (
-    <main className="min-h-screen bg-[#070b14] text-slate-100">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-      <div className="workspace">
-        <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
-          <div className="brand-lockup">
-            <div className="brand-mark">🦦</div>
-            <div><div className="brand-name">STOCK OTTER</div><div className="brand-caption">MARKET WORKSPACE</div></div>
-            <button className="icon-button mobile-close" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={18}/></button>
-          </div>
-          <div className="workspace-label">WORKSPACE</div>
-          <nav className="side-nav" aria-label="Main navigation">
-            {nav.map(([label, Icon]) => (
-              <button key={label} onClick={() => { setActive(label); setClassic(true); setMenuOpen(false); }} className={`nav-link ${active === label ? "nav-active" : ""}`}>
-                <Icon size={17}/><span>{label}</span>{label === "Overview" && <span className="nav-dot"/>}
-              </button>
-            ))}
-          </nav>
-          <div className="sidebar-bottom">
-            <div className="plan-card"><Sparkles size={16}/><div><b>Otter intelligence</b><span>Research workspace</span></div></div>
-            <button className="nav-link"><Settings2 size={17}/><span>Preferences</span></button>
-            <div className="profile"><div className="avatar">SO</div><div><b>Stock Otter</b><span>Personal workspace</span></div><ChevronDown size={15}/></div>
-          </div>
-        </aside>
-
-        <section className="main-column">
-          <header className="topbar">
-            <button className="icon-button mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu size={19}/></button>
-            <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><b>{active}</b></div>
-            <div className="top-actions">
-              <div className="palette-slot"><ActionSearchBar
-                items={commandItems}
-                shortcut={true}
-                label="Search Stock Otter"
-                placeholder="Search markets, pages and actions…"
-                onSelect={(item) => {
-                  const sections = { overview: "Overview", markets: "Markets", watchlist: "Watchlist", compare: "Compare", portfolio: "Practice portfolio", terminal: active };
-                  setActive(sections[item.id] || "Overview");
-                  setClassic(true);
-                  document.getElementById("classic-dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-              /></div>
-              <button className="icon-button" aria-label="Notifications"><Bell size={18}/></button>
-              <div className="avatar avatar-small">SO</div>
-            </div>
-          </header>
-
-          <div className="page-content">
-            <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.45}} className="page-heading">
-              <div><div className="eyebrow"><span className="live-dot"/> MARKET INTELLIGENCE</div><h1>Your market, <em>in focus.</em></h1><p>A calmer, clearer workspace for tracking the markets that matter.</p></div>
-              <button className="primary-button" onClick={() => { setClassic(true); document.getElementById("classic-dashboard")?.scrollIntoView({behavior:"smooth"}); }}><Compass size={16}/> Open dashboard <ArrowUpRight size={16}/></button>
-            </motion.div>
-
-            <div className="stat-grid">
-              {stats.map((s, i) => <motion.article key={s.label} className="stat-card" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:i*.08,duration:.4}}><div className="stat-top"><span>{s.label}</span><s.icon size={17}/></div><strong>{s.value}</strong><small>{s.note}</small></motion.article>)}
-            </div>
-
-            <div className="section-heading"><div><div className="eyebrow">YOUR TERMINAL</div><h2>Market dashboard</h2></div><span className="status-pill"><span className="status-dot"/> Classic dashboard preserved</span></div>
-            <motion.section id="classic-dashboard" className="classic-frame" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.2,duration:.45}}>
-              <div className="frame-toolbar"><div className="frame-dots"><i/><i/><i/></div><span>Stock Otter · Existing market terminal</span><button onClick={() => setClassic(!classic)}>{classic ? "Collapse" : "Expand"} <ChevronDown size={14}/></button></div>
-              {classic && <iframe title="Stock Otter classic market dashboard" src="./legacy.html" loading="eager" />}
-              {!classic && <div className="frame-collapsed"><LineChart size={24}/><b>Your existing market dashboard is safely preserved.</b><span>Expand to access charts, screeners, news, alerts and your practice portfolio.</span><button className="primary-button" onClick={() => setClassic(true)}>Expand dashboard</button></div>}
-            </motion.section>
-            <footer className="footer-note"><ShieldCheck size={14}/> Educational market workspace. Some symbols and historical series are simulated; check the data labels in the classic terminal.</footer>
-          </div>
-        </section>
-      </div>
-    </main>
-  );
+export default function App(){
+ const [active,setActive]=useState("Overview"),[menuOpen,setMenuOpen]=useState(false),[quotes,setQuotes]=useState({}),[feed,setFeed]=useState({loading:true,updated:null,provider:null,error:false}),[refresh,setRefresh]=useState(0),[classic,setClassic]=useState(true);
+ useEffect(()=>{let cancelled=false;setFeed(f=>({...f,loading:true,error:false}));fetch("./market-data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Market data unavailable");return r.json();}).then(data=>{if(cancelled)return;setQuotes(data.quotes||{});setFeed({loading:false,updated:data.updated_at||null,provider:data.provider||null,error:false});}).catch(()=>{if(!cancelled)setFeed({loading:false,updated:null,provider:null,error:true});});return()=>{cancelled=true;};},[refresh]);
+ const available=useMemo(()=>symbols.filter(s=>quotes[s]&&Number.isFinite(quotes[s].price)),[quotes]);
+ const averageMove=useMemo(()=>{const values=available.map(s=>pct(quotes[s])).filter(v=>v!==null);return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;},[available,quotes]);
+ const openTerminal=()=>{setClassic(true);document.getElementById("terminal")?.scrollIntoView({behavior:"smooth",block:"start"});};
+ const go=(id,label)=>{setActive(label);setMenuOpen(false);if(id!=="overview")openTerminal();else window.scrollTo({top:0,behavior:"smooth"});};
+ const commandItems=[
+  {id:"overview",label:"Open overview",group:"Navigate",keywords:["home","dashboard"],icon:<LayoutDashboard size={16}/>},
+  {id:"markets",label:"Browse markets",group:"Navigate",keywords:["stocks","quotes"],icon:<CandlestickChart size={16}/>},
+  {id:"watchlist",label:"Open watchlist",group:"Navigate",keywords:["saved","favourites"],icon:<Bookmark size={16}/>},
+  {id:"compare",label:"Compare stocks",group:"Navigate",keywords:["comparison"],icon:<Activity size={16}/>},
+  {id:"portfolio",label:"Practice portfolio",group:"Navigate",keywords:["paper","virtual"],icon:<Wallet size={16}/>},
+  {id:"terminal",label:"Open full terminal",group:"Actions",keywords:["charts","screener","news","alerts"],icon:<LineChart size={16}/>}
+ ];
+ const widgets=[
+  {id:"market-board",title:"Market watch",icon:<CandlestickChart className="size-4"/>,defaultSpan:4,render:()=> <div className="widget-body"><div className="widget-caption"><span>Latest available quotes</span><span className="tiny-pill">{available.length} / 8 symbols</span></div><div className="quote-list">{symbols.map(symbol=>{const q=quotes[symbol],move=pct(q);return <div className="quote-row" key={symbol}><div className="symbol-badge">{symbol.slice(0,1)}</div><div className="quote-name"><b>{symbol}</b><span>{labels[symbol]}</span></div><div className="quote-value">{q?money(q.price):"—"}<span><Change value={move}/></span></div></div>;})}</div><div className="widget-foot">Latest available quotes, not tick-by-tick. Check data timestamps and disclosures in the full terminal.</div></div>},
+  {id:"market-pulse",title:"Market pulse",icon:<Activity className="size-4"/>,defaultSpan:2,render:()=> <div className="widget-body pulse-body"><div className="pulse-orb"><Activity size={25}/></div><strong className="pulse-number">{averageMove===null?"—":(averageMove>=0?"+":"")+averageMove.toFixed(2)+"%"}</strong><span className="pulse-label">Average move across available quotes</span><div className="pulse-divider"/><div className="pulse-meta"><span>Feed coverage</span><b>{available.length} of 8</b></div><div className="coverage-track"><i style={{width:(available.length/8*100)+"%"}}/></div><div className="pulse-meta"><span>Data provider</span><b>{feed.provider||"Unavailable"}</b></div><button className="text-action" onClick={()=>setRefresh(v=>v+1)}><RefreshCw size={13}/> Refresh quote file</button></div>},
+  {id:"quick-actions",title:"Your workspace",icon:<Zap className="size-4"/>,defaultSpan:2,render:()=> <div className="widget-body action-stack"><button onClick={()=>go("watchlist","Watchlist")}><Bookmark size={16}/><span><b>Watchlist</b><small>Review saved symbols</small></span><ArrowUpRight size={14}/></button><button onClick={()=>go("compare","Compare")}><Activity size={16}/><span><b>Compare assets</b><small>Explore side by side</small></span><ArrowUpRight size={14}/></button><button onClick={()=>go("portfolio","Practice portfolio")}><Wallet size={16}/><span><b>Practice portfolio</b><small>Virtual tracking only</small></span><ArrowUpRight size={14}/></button><button onClick={openTerminal}><LineChart size={16}/><span><b>Full terminal</b><small>Charts, screener and news</small></span><ArrowUpRight size={14}/></button></div>},
+  {id:"data-notes",title:"Data & transparency",icon:<ShieldCheck className="size-4"/>,defaultSpan:4,render:()=> <div className="widget-body transparency"><div className="transparency-icon"><ShieldCheck size={19}/></div><div><b>Know what you're looking at.</b><p>Only supported symbols display provider-sourced latest quotes. Other instruments and historical chart series may be simulated. Headlines and forecasts are informational examples, not guarantees.</p></div><a href="./legacy.html" target="_blank" rel="noreferrer">Data notes <ExternalLink size={13}/></a></div>}
+ ];
+ return <main className="app-shell dark"><div className="ambient ambient-one"/><div className="ambient ambient-two"/>
+  <aside className={"sidebar "+(menuOpen?"sidebar-open":"")}><div className="brand-lockup"><div className="brand-mark">🦦</div><div><div className="brand-name">STOCK OTTER</div><div className="brand-caption">MARKET WORKSPACE</div></div><button className="icon-button mobile-close" onClick={()=>setMenuOpen(false)} aria-label="Close menu"><X size={18}/></button></div><div className="workspace-label">WORKSPACE</div><nav className="side-nav" aria-label="Main navigation">{nav.map(([label,Icon])=><button key={label} onClick={()=>go(label,label)} className={"nav-link "+(active===label?"nav-active":"")}><Icon size={17}/><span>{label}</span>{label==="Overview"&&<span className="nav-dot"/>}</button>)}</nav><div className="sidebar-bottom"><div className="plan-card"><Sparkles size={16}/><div><b>Otter intelligence</b><span>Research workspace</span></div></div><button className="nav-link" onClick={openTerminal}><Settings2 size={17}/><span>Preferences & tools</span></button><div className="profile"><div className="avatar">SO</div><div><b>Stock Otter</b><span>Personal workspace</span></div><ChevronDown size={15}/></div></div></aside>
+  <section className="main-column"><header className="topbar"><button className="icon-button mobile-menu" onClick={()=>setMenuOpen(true)} aria-label="Open menu"><Menu size={19}/></button><div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><b>{active}</b></div><div className="top-actions"><div className="palette-slot"><ActionSearchBar items={commandItems} shortcut={true} label="Search Stock Otter" placeholder="Search markets, pages and actions…" onSelect={item=>{const names={overview:"Overview",markets:"Markets",watchlist:"Watchlist",compare:"Compare",portfolio:"Practice portfolio",terminal:active};go(item.id,names[item.id]||"Overview");}}/></div><button className="icon-button" aria-label="Refresh market data" onClick={()=>setRefresh(v=>v+1)}><RefreshCw size={17}/></button><div className="avatar avatar-small">SO</div></div></header>
+   <div className="page-content"><motion.section className="hero-panel" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.45}}><div className="hero-copy"><div className="eyebrow"><span className="live-dot"/>{feed.loading?"CONNECTING TO MARKET FEED":"MARKET INTELLIGENCE"}</div><h1>Your market,<br/><em>in focus.</em></h1><p>A calmer, clearer workspace for tracking the markets that matter.</p><div className="hero-actions"><button className="primary-button" onClick={openTerminal}><Compass size={16}/> Open full dashboard <ArrowUpRight size={16}/></button><span className="keyboard-hint"><Command size={12}/> K to search</span></div></div><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-otter">🦦</div><div className="floating-chip chip-one"><TrendingUp size={14}/> Market overview</div><div className="floating-chip chip-two"><ShieldCheck size={14}/> Data-aware</div></div></motion.section>
+   <div className="summary-strip"><article><span>Quote coverage</span><strong>{feed.loading?"…":available.length+"/8"}</strong><small>Supported symbols</small></article><article><span>Average move</span><strong>{averageMove===null?"—":(averageMove>=0?"+":"")+averageMove.toFixed(2)+"%"}</strong><small>Available quotes only</small></article><article><span>Feed status</span><strong className={feed.error?"status-error":"status-good"}>{feed.loading?"Loading":feed.error?"Unavailable":"File loaded"}</strong><small>{feed.updated?new Date(feed.updated).toLocaleString():"No timestamp available"}</small></article></div>
+   <div className="section-heading"><div><div className="eyebrow">YOUR CONTROL ROOM</div><h2>Market overview</h2><p>Move and resize widgets to shape your workspace.</p></div><span className="status-pill"><span className="status-dot"/>{feed.error?"Feed unavailable":feed.loading?"Checking feed":"Latest available data"}</span></div>
+   <WidgetGrid items={widgets} defaultLayout={[{id:"market-board",span:4},{id:"market-pulse",span:2},{id:"quick-actions",span:2},{id:"data-notes",span:4}]} rowHeight={108}/>
+   <div className="terminal-heading" id="terminal"><div><div className="eyebrow">FULL FEATURE SET</div><h2>Stock Otter terminal</h2><p>All existing tools remain available below.</p></div><button className="subtle-button" onClick={()=>setClassic(v=>!v)}>{classic?"Collapse terminal":"Expand terminal"} <ChevronDown size={14}/></button></div>
+   <motion.section className="classic-frame" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.1,duration:.4}}><div className="frame-toolbar"><div className="frame-dots"><i/><i/><i/></div><span>Stock Otter · Complete market terminal</span><span className="frame-secure"><ShieldCheck size={12}/> Preserved</span></div>{classic?<iframe title="Stock Otter complete market terminal" src="./legacy.html" loading="lazy"/>:<div className="frame-collapsed"><LineChart size={24}/><b>Your complete dashboard is ready.</b><span>Expand to access charts, screeners, watchlists, news, alerts and the virtual portfolio.</span><button className="primary-button" onClick={()=>setClassic(true)}>Expand dashboard</button></div>}</motion.section>
+   <footer className="footer-note"><ShieldCheck size={14}/> Educational market workspace. Quote coverage is limited; some instruments and historical series are simulated. Not investment advice.</footer></div></section></main>;
 }
