@@ -29,23 +29,34 @@ jobs:
           node-version: 20
       - name: Check server JavaScript syntax
         run: node --check server.js
-      - name: Check dashboard JavaScript syntax and HTML IDs
+      - name: Check dashboard structure, references and JavaScript
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = html.split('<script').slice(1)
-            .map(part => part.slice(part.indexOf('>') + 1, part.indexOf('</script>')))
-            .filter(source => source.includes('(function(){'));
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1]).filter(source => source.includes('(function(){'));
           if (scripts.length !== 1) throw new Error('Expected one main dashboard script; found ' + scripts.length);
           fs.writeFileSync('/tmp/stock-otter-dashboard.js', scripts[0]);
+
           const ids = [...html.matchAll(/id=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
           const idSet = new Set(ids);
+
           const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map(match => match[1]);
-          const broken = [...new Set(anchors.filter(id => !idSet.has(id)))];
-          if (broken.length) throw new Error('Broken in-page links: ' + broken.join(', '));
-          console.log('HTML checks passed: ' + ids.length + ' IDs; no duplicates or broken in-page links.');
+          const brokenAnchors = [...new Set(anchors.filter(id => !idSet.has(id)))];
+          if (brokenAnchors.length) throw new Error('Broken in-page links: ' + brokenAnchors.join(', '));
+
+          const selectors = [...html.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]);
+          const missingSelectors = [...new Set(selectors.filter(id => !idSet.has(id)))];
+          if (missingSelectors.length) throw new Error('JavaScript references missing HTML IDs: ' + missingSelectors.join(', '));
+
+          const end = html.toLowerCase().lastIndexOf('</html>');
+          if (end < 0 || html.slice(end + 7).trim()) throw new Error('Unexpected content after the closing </html> tag.');
+          if ((html.match(/<!doctype html>/gi) || []).length !== 1) throw new Error('Expected exactly one HTML doctype.');
+          if ((html.match(/<html[\s>]/gi) || []).length !== 1) throw new Error('Expected exactly one html root element.');
+
+          console.log('Dashboard checks passed: ' + ids.length + ' IDs, ' + selectors.length + ' DOM selectors, no duplicates, broken links, missing selectors or trailing content.');
           NODE
           node --check /tmp/stock-otter-dashboard.js
