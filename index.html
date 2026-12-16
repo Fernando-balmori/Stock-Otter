@@ -353,7 +353,7 @@ function get(s){if(!D[s]){var t=M[s],r=rng(hash(s)),dr=(r()-.35)*.0016+.0004,a=[
 var $=function(i){return document.getElementById(i)},fmt=function(x){return x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},pc=function(x){return(x>=0?'+':'')+x.toFixed(2)+'%'},cls=function(x){return x>=0?'up':'dn'};
 function info(s){var a=get(s),l=a[N-1],p=a[N-2],q=Q[s];if(q){l=q.price;p=q.previous||p}return{l:l,c:l-p,pc:p?(l/p-1)*100:0}}
 var REAL={},OH={},Q={},marketBusy={},lastMarketUpdate=0;
-function marketStatus(msg,ok){var dot=$('market-dot'),label=$('market-label'),updated=$('market-updated');if(dot)dot.style.background=ok?'var(--up)':'var(--mut)';if(label)label.textContent=msg;if(updated)updated.textContent=lastMarketUpdate?'Updated '+new Date(lastMarketUpdate).toLocaleTimeString():'Not connected'}
+function marketStatus(msg,ok,stale){var dot=$('market-dot'),label=$('market-label'),updated=$('market-updated');if(dot)dot.style.background=stale?'#d97706':ok?'var(--up)':'var(--mut)';if(label)label.textContent=msg;if(updated)updated.textContent=lastMarketUpdate?'Published '+new Date(lastMarketUpdate).toLocaleString():'Not connected'}
 function setRealHistory(s,data){
  var vals=(data.values||[]).slice().sort(function(a,b){return new Date(a.datetime)-new Date(b.datetime)});
  if(vals.length<60)throw new Error('Not enough historical data returned for '+s);
@@ -396,7 +396,8 @@ async function loadPublishedMarketData(){
   });
   if(!count)throw new Error('No valid quotes published yet');
   lastMarketUpdate=stamp;
-  marketStatus('Twelve Data · '+count+' real quotes · other symbols and chart history remain simulated',true);
+  var ageMs=Math.max(0,Date.now()-stamp),ageMin=Math.floor(ageMs/60000),ageLabel=ageMin<1?'just now':ageMin<60?ageMin+'m ago':Math.floor(ageMin/60)+'h '+(ageMin%60)+'m ago',stale=ageMs>90*60*1000;
+  marketStatus('Twelve Data · '+count+' real quotes · published '+ageLabel+(stale?' · STALE DATA':'')+' · other symbols and chart history remain simulated',true,stale);
   if(tab==='dash')dash();else if(tab==='mkts')mkts();else if(tab==='pred')pred();else if(tab==='live')liveUI();else if(tab==='saved')saved();else if(tab==='port')pv();
  }catch(err){marketStatus('Demo mode · waiting for published Twelve Data quotes',false)}
 }
