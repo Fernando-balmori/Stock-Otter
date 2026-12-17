@@ -493,3 +493,8 @@ tbody tr:hover{background:#b4d2df09}
  .route-console{background:linear-gradient(120deg,#15364a,#20213f)}
 }
 @media(prefers-reduced-motion:reduce){.ticker-avatar,.stock-card,.btn-primary{transition:none!important}}
+
+/* FORM VALIDATION / clear, readable feedback for practice entries */
+.trade-error{grid-column:1/-1;margin:0;padding:10px 12px;border:1px solid #d8759b66;background:#8b31501f;color:#ffc0d9;font:500 11px/1.5 'IBM Plex Mono',monospace}
+.trade-form input[aria-invalid="true"]{border-color:#e58aaa;box-shadow:0 0 0 2px #e58aaa22}
+.trade-form input:focus-visible,.trade-form select:focus-visible{outline:2px solid #79dfe4;outline-offset:2px}
