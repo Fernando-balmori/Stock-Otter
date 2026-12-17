@@ -97,6 +97,13 @@ function App(){
   <main className="main"><header className="topbar"><button className="mobile-menu" aria-label="Open navigation menu" onClick={()=>setMobile(true)}><Menu/></button><div className="crumb">Workspace <span>/</span> <b>{page}</b></div><div className="top-right"><ActionSearchBar items={commandItems} defaultRecent={["page:Markets","stock:NVDA","page:Watchlist"]} onSelect={handleCommand} shortcut label="Search Stock Otter" placeholder="Search companies, symbols, or pages…" className="stock-otter-command-palette"/><a className="top-icon" href="https://www.tradingview.com/markets/stocks-usa/market-movers-all-stocks/" target="_blank" rel="noreferrer" title="TradingView markets"><ExternalLink size={17}/></a><div className="avatar">SO</div></div></header>
    <div className="signal-rail" aria-label="Quick symbol navigation"><span className="signal-rail-label">SYMBOL STREAM <i>///</i></span>{[["AAPL","APPLE"],["NVDA","NVIDIA"],["MSFT","MICROSOFT"],["AMZN","AMAZON"],["TSLA","TESLA"],["META","META"]].map(([symbol,company],index)=><button key={symbol} onClick={()=>{setSelected("NASDAQ:"+symbol);go("Markets")}} aria-label={"Open "+company+" market chart"}><small>{String(index+1).padStart(2,"0")}</small><b>{symbol}</b><span>{company}</span><em>↗</em></button>)}<span className="signal-rail-tail">END OF STREAM / 06</span></div>
    <div className="content route-enter" key={page}>{heading}
+   <section className="workspace-index" aria-label="Workspace quick access">
+    <div className="workspace-index-label"><span>OTTER / SYSTEM MAP</span><b>ALL MODULES CONNECTED</b></div>
+    <button className={page==="Markets"?"current":""} onClick={()=>go("Markets")}><small>01 / DISCOVER</small><b>Markets</b><span>Explore {UNIVERSE.length} symbols <ArrowUpRight size={13}/></span></button>
+    <button className={page==="Watchlist"?"current":""} onClick={()=>go("Watchlist")}><small>02 / TRACK</small><b>Watchlist</b><span>{watch.length} saved signals <ArrowUpRight size={13}/></span></button>
+    <button className={page==="Compare"?"current":""} onClick={()=>go("Compare")}><small>03 / ANALYZE</small><b>Compare</b><span>{compare.length} active slots <ArrowUpRight size={13}/></span></button>
+    <button className={page==="Portfolio"?"current":""} onClick={()=>go("Portfolio")}><small>04 / PRACTICE</small><b>Portfolio</b><span>{positions.length} virtual positions <ArrowUpRight size={13}/></span></button>
+   </section>
    {page!=="Overview"&&<section className={"route-console route-"+page.toLowerCase()}><div className="route-console-art" aria-hidden="true"><pre>{page==="Markets"?String.raw`  ╱╲      ╱╲
  ╱  ╲____╱  ╲
 ╱  ──┼──    ╲
