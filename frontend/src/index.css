@@ -23,3 +23,19 @@
 button:focus-visible,a:focus-visible{outline:2px solid #9c92ff;outline-offset:3px}
 @media(max-width:900px){.hero-panel{min-height:255px}.summary-strip{margin-bottom:26px}}
 @media(max-width:560px){.summary-strip{grid-template-columns:1fr;gap:8px}.summary-strip article{min-height:76px;grid-template-columns:1fr auto;align-items:center}.summary-strip article small{grid-column:1/-1}.summary-strip article strong{grid-column:2;grid-row:1/3}.palette-slot{width:min(54vw,230px)}.hero-panel{padding:22px 18px}.hero-panel h1{font-size:35px}.hero-art{right:-55px;opacity:.24}}
+
+/* Interactive market board */
+.market-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+.market-search{display:flex;align-items:center;gap:8px;min-width:150px;flex:1;padding:8px 10px;border:1px solid #26354d;border-radius:9px;background:#0a1321;color:#8192ad}
+.market-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#eaf0fb;font:inherit;font-size:11px}
+.market-search input::placeholder{color:#71819b}
+.market-control-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.market-control-actions button{display:inline-flex;align-items:center;gap:5px;padding:7px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#8292ac;font:inherit;font-size:10px;cursor:pointer}
+.market-control-actions button:hover,.market-control-actions button.filter-active{border-color:#3a4770;background:#25234a66;color:#d9d5ff}
+.quote-row{position:relative}
+.watch-toggle{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid transparent;border-radius:8px;background:transparent;color:#65758f;cursor:pointer;opacity:.7;transition:background .16s,color .16s,opacity .16s}
+.quote-row:hover .watch-toggle,.watch-toggle:focus-visible{opacity:1}
+.watch-toggle:hover{background:#24213f;color:#c5bdff}
+.watch-toggle.watch-saved{color:#c3b9ff;opacity:1}
+.market-empty{padding:24px 12px;text-align:center;color:#8392aa;font-size:11px}
+@media(max-width:620px){.market-controls{align-items:stretch}.market-search{flex-basis:100%}.market-control-actions{justify-content:space-between}.market-control-actions button{padding:7px 6px}}
