@@ -765,3 +765,58 @@ body{
 @media(prefers-reduced-motion:reduce){
  .otter-caustics-field canvas{opacity:.55!important}
 }
+
+
+/* INTERACTIVE WORKSPACE FIELD — preserve the original topo ripple; extend its language to every module */
+.route-console{
+ position:relative;overflow:hidden;isolation:isolate;
+ transform:perspective(1100px) rotateX(var(--surface-rx,0deg)) rotateY(var(--surface-ry,0deg));
+ transform-style:preserve-3d;
+ transition:transform .24s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.route-console:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.72;
+ background:radial-gradient(340px circle at var(--surface-x,50%) var(--surface-y,50%),#8af5f02a,transparent 70%);
+ mix-blend-mode:screen;transition:opacity .2s ease;
+}
+.route-console>*:not(.route-surface-ripple){position:relative;z-index:1}
+.route-console .route-grid-pattern{z-index:0}
+.route-surface-ripple{
+ position:absolute!important;z-index:3!important;pointer-events:none;
+ width:18px;height:18px;border:1px solid #a9fff1d9;border-radius:50%;
+ transform:translate(-50%,-50%) scale(.1);opacity:0;
+ box-shadow:0 0 16px #75f9e7a1,inset 0 0 12px #75f9e74d;
+ animation:route-ripple-expand 950ms cubic-bezier(.12,.7,.2,1) forwards;
+}
+@keyframes route-ripple-expand{
+ 0%{opacity:.9;transform:translate(-50%,-50%) scale(.1);width:18px;height:18px}
+ 65%{opacity:.5}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1);width:340px;height:340px}
+}
+.workspace-index button{
+ position:relative;overflow:hidden;transform:perspective(700px) rotateX(var(--surface-rx,0deg)) rotateY(var(--surface-ry,0deg)) translateZ(0);
+ transform-style:preserve-3d;
+ transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.workspace-index button:before{
+ content:"";position:absolute;inset:-1px;pointer-events:none;opacity:0;
+ background:radial-gradient(180px circle at var(--surface-x,50%) var(--surface-y,50%),#83f5ed2e,transparent 72%);
+ transition:opacity .2s ease;
+}
+.workspace-index button:hover:before{opacity:1}
+.workspace-index button:hover{
+ border-color:#83dedc88;
+ box-shadow:0 14px 35px #061d2c2e,0 0 24px #48d9d41c;
+}
+.workspace-index button>*{position:relative;z-index:1}
+.route-console .route-console-copy,.route-console .route-console-art,.route-console .route-console-readout{
+ transform:translateZ(18px);
+}
+@media(hover:none){
+ .route-console{transform:none!important}
+ .route-console:after{opacity:.28}
+}
+@media(prefers-reduced-motion:reduce){
+ .route-console,.workspace-index button{transition:none;transform:none!important}
+ .route-surface-ripple{animation-duration:450ms}
+}
