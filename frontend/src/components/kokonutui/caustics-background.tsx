@@ -443,7 +443,14 @@ export default function CausticsBackground({
       return { x: event.clientX - rect.left, y: event.clientY - rect.top };
     };
     const onMove = (event: PointerEvent) => {
+      const rect = root.getBoundingClientRect();
       const p = local(event);
+      // The gesture wheel may capture the pointer on its parent. Listen in
+      // the document capture phase and keep the wake constrained to the pool.
+      if (p.x < 0 || p.y < 0 || p.x > rect.width || p.y > rect.height) {
+        hand.t = 0;
+        return;
+      }
       const now = event.timeStamp;
       const dt = Math.max(1, now - hand.t);
       const speed = Math.hypot(p.x - hand.x, p.y - hand.y) / dt;
@@ -467,7 +474,7 @@ export default function CausticsBackground({
       drop(p.x, p.y, 1.4);
     };
     if (interactive && !reduceMotion) {
-      root.addEventListener("pointermove", onMove);
+      document.addEventListener("pointermove", onMove, true);
       root.addEventListener("pointerleave", onLeave);
       root.addEventListener("pointerdown", onDown);
     }
@@ -479,7 +486,7 @@ export default function CausticsBackground({
       resizeObserver.disconnect();
       intersection.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      root.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointermove", onMove, true);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointerdown", onDown);
       water.destroy();
