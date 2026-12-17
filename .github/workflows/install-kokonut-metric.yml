@@ -1,0 +1,38 @@
+name: Install Kokonut Metric Card
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/install-kokonut-metric.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install project dependencies
+        run: npm install
+      - name: Install official Kokonut UI component
+        run: npx shadcn@latest add @kokonutui/metric-card --yes --cwd frontend
+      - name: Commit installed component
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/src/components/kokonutui/metric-card.tsx package.json package-lock.json frontend/package.json frontend/package-lock.json
+          if git diff --cached --quiet; then
+            echo "No generated component changes to commit."
+          else
+            git commit -m "Install official Kokonut UI metric card"
+            git push
+          fi
