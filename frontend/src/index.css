@@ -268,3 +268,28 @@ button,.panel,.stock-card,.atlas-card{transition-timing-function:cubic-bezier(.2
 ::selection{background:#dce8ee;color:#101820}
 @media(max-width:760px){.signal-rail{margin:0 14px;min-height:48px}.signal-rail-label{position:sticky;left:0;z-index:2;background:#101a23}.signal-rail-tail{display:none}.signal-rail button{padding:0 10px}.signal-rail button span{display:none}}
 @media(prefers-reduced-motion:reduce){.signal-rail button,.signal-rail button em{transition:none}}
+
+
+/* ROUTE SYSTEM / every workspace page gets its own instrument surface */
+.route-console{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(150px,.45fr);gap:20px;align-items:center;min-height:188px;margin:8px 0 24px;padding:24px 25px;border:1px solid #8195a044;border-radius:3px;overflow:hidden;background:linear-gradient(112deg,#172630,#101b24 58%,#0d171f);box-shadow:inset 0 1px #eaf5fa0c,0 16px 38px #0002}
+.route-console:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 49.8%,#c6d6df0a 50%,transparent 50.2%),linear-gradient(#c6d6df08 1px,transparent 1px);background-size:100% 100%,100% 28px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000);pointer-events:none}
+.route-console-art{position:absolute;right:28%;top:50%;transform:translate(50%,-50%);color:#d8e8ef18;pointer-events:none}
+.route-console-art pre{margin:0;font:500 clamp(20px,3vw,42px)/1.16 "IBM Plex Mono",monospace;letter-spacing:.04em;text-shadow:0 0 28px #dcecf022}
+.route-console-copy{position:relative;z-index:1;max-width:620px}
+.route-console-copy .eyebrow{color:#9eafba;font-size:8px}
+.route-console-copy h2{max-width:30ch;margin:12px 0 7px;color:#eff5f7;font:500 clamp(17px,2vw,24px)/1.3 "IBM Plex Mono",monospace;letter-spacing:-.055em}
+.route-console-copy p{max-width:64ch;margin:0;color:#9eafb9;font:400 10px/1.8 "IBM Plex Mono",monospace}
+.route-console-actions{display:flex;gap:8px;margin-top:16px}
+.route-console-actions button{padding:9px 12px;border:1px solid #a9bdc744;border-radius:2px;background:#dce8ee0c;color:#e3edf2;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.03em}
+.route-console-actions button:hover{background:#dce8ee18;border-color:#c5d7e277}
+.route-console-readout{position:relative;z-index:1;justify-self:end;display:grid;gap:9px;min-width:145px;padding:16px;border-left:1px solid #a9bdc72b}
+.route-console-readout span,.route-console-readout small{color:#8195a1;font:500 7px "IBM Plex Mono",monospace;letter-spacing:.15em}
+.route-console-readout b{color:#eaf3f7;font:600 16px "IBM Plex Mono",monospace;letter-spacing:-.04em}
+.route-console-readout i{color:#c3d5df;font:normal 10px "IBM Plex Mono",monospace;letter-spacing:.2em}
+.route-markets{background:linear-gradient(110deg,#142734,#101d28 56%,#0d1821)}
+.route-watchlist{background:linear-gradient(110deg,#18262b,#101c24 56%,#0d1821)}
+.route-screener{background:linear-gradient(110deg,#20252c,#111c25 56%,#0d1821)}
+.route-compare{background:linear-gradient(110deg,#1d2430,#111c25 56%,#0d1821)}
+.route-portfolio{background:linear-gradient(110deg,#202a2a,#111d24 56%,#0d1821)}
+.route-console+.panel,.route-console+.stat-grid{margin-top:0}
+@media(max-width:760px){.route-console{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;padding:19px;margin:6px 0 18px}.route-console-art{right:12px;top:15px;transform:none;opacity:.65}.route-console-art pre{font-size:20px}.route-console-copy{padding-right:8px}.route-console-copy h2{max-width:24ch;font-size:17px}.route-console-copy p{max-width:45ch}.route-console-readout{display:flex;align-items:center;justify-self:stretch;min-width:0;padding:10px 0 0;border-left:0;border-top:1px solid #a9bdc72b}.route-console-readout b{margin-left:auto;font-size:12px}.route-console-readout small,.route-console-readout i{display:none}}
