@@ -372,3 +372,7 @@ tbody tr:hover{background:#b4d2df09}
 .cash-value .ticker-number{font-size:inherit}
 @media(prefers-reduced-motion:reduce){.animate-marquee{animation:none!important}.signal-marquee{overflow-x:auto}}
 @media(max-width:760px){.signal-marquee button span{display:none}.signal-rail-tail{display:none}.signal-marquee{min-width:0}}
+
+/* News workspace */
+.news-intro{position:relative;overflow:hidden}.news-intro:after{content:"";position:absolute;inset:auto -8% -80% 35%;height:220px;background:radial-gradient(ellipse,rgba(121,179,207,.12),transparent 68%);pointer-events:none}.news-signal-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.news-signal-row span{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line,rgba(160,190,210,.16));border-radius:999px;color:var(--muted);font:600 9px/1.2 ui-monospace,monospace;letter-spacing:.1em}.news-signal-row .pulse-dot{width:6px;height:6px}.news-feed-panel .tv-widget{min-height:560px}.news-feed-panel .tradingview-widget-container__widget{height:100%}.route-news .route-console-art{color:#9fc4d8}
+@media(max-width:700px){.news-signal-row{gap:7px}.news-signal-row span{font-size:8px;padding:7px 9px}.news-feed-panel .tv-widget{min-height:520px}}
