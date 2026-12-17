@@ -256,7 +256,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .content{position:relative}
 .content:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#b7c8d333 18%,#b7c8d333 82%,transparent);pointer-events:none}
 .page-title{position:relative}
-.page-title:after{content:"FIELD / "+"";position:absolute;right:0;bottom:-13px;color:#6e828e;font:500 7px "IBM Plex Mono",monospace;letter-spacing:.16em;opacity:.72}
+.page-title:after{content:"FIELD / 01";position:absolute;right:0;bottom:-13px;color:#6e828e;font:500 7px "IBM Plex Mono",monospace;letter-spacing:.16em;opacity:.72}
 .page-title .eyebrow{display:flex;align-items:center;gap:8px}
 .page-title .eyebrow:after{content:"";display:inline-block;width:34px;height:1px;background:linear-gradient(90deg,#d6e5ec99,transparent)}
 .panel,.stock-card,.atlas-card,.stat-grid article{position:relative;overflow:hidden}
