@@ -53,6 +53,21 @@ function SignalText({text}){
  return <span aria-label={text}>{value}</span>;
 }
 
+
+function SignalMatrix({onChoose}){
+ const [active,setActive]=useState("NVDA");
+ const [pulse,setPulse]=useState({id:0,x:0,y:0});
+ const symbols=UNIVERSE.slice(0,18);
+ const move=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;e.currentTarget.style.setProperty("--mx",(x*100)+"%");e.currentTarget.style.setProperty("--my",(y*100)+"%")};
+ const choose=(s,e)=>{const r=e.currentTarget.getBoundingClientRect();setActive(s[0]);setPulse(v=>({id:v.id+1,x:e.clientX-r.left,y:e.clientY-r.top}));onChoose(s[2]+":"+s[0])};
+ return <section className="signal-matrix" onPointerMove={move}>
+  <div className="signal-matrix-head"><div><span className="eyebrow">OTTER / SIGNAL ARRAY · 018 NODES</span><h2>Touch the signal field.</h2><p>Every node is a doorway to a company chart. Move across the grid to bend the light; select a node to inspect it.</p></div><div className="matrix-readout"><span>ACTIVE NODE</span><b>{active}</b><small>SELECT / INSPECT ↗</small></div></div>
+  <div className="signal-matrix-grid">{symbols.map((s,i)=><button key={s[0]} className={"signal-node "+(active===s[0]?"is-active":"")} style={{"--node-index":i}} onPointerMove={move} onClick={e=>choose(s,e)}><span className="node-index">{String(i+1).padStart(2,"0")}</span><span className="node-glyph">{s[0].slice(0,2)}</span><b>{s[0]}</b><small>{s[1]}</small><i>OPEN ↗</i></button>)}</div>
+  <span key={pulse.id} className="matrix-pulse" style={{left:pulse.x,top:pulse.y}}/>
+  <div className="signal-matrix-foot"><span>FIELD ARRAY / 06 × 03</span><span>POINTER = FIELD DISTORTION</span><span>CLICK = CHART ACCESS</span></div>
+ </section>
+}
+
 function App(){
  const [page,setPage]=useState("Overview"),[mobile,setMobile]=useState(false),[query,setQuery]=useState(""),[selected,setSelected]=useState("NASDAQ:AAPL"),[watch,setWatch]=useState(()=>cleanWatch(load("otter-watch",["AAPL","NVDA","MSFT","TSLA"]))),[compare,setCompare]=useState(["AAPL","NVDA"]),[cash,setCash]=useState(()=>cleanCash(load("otter-cash",100000))),[positions,setPositions]=useState(()=>cleanPositions(load("otter-positions",[]))),[tradeSymbol,setTradeSymbol]=useState("AAPL"),[tradeQty,setTradeQty]=useState("1"),[tradePrice,setTradePrice]=useState(""),[tradeError,setTradeError]=useState(""),[sort,setSort]=useState("symbol"),[showTrade,setShowTrade]=useState(false),[widgetLayout,setWidgetLayout]=useState(()=>cleanWidgetLayout(load("otter-widget-layout",null))),[surfaceRipple,setSurfaceRipple]=useState({x:0,y:0,id:0});
  useEffect(()=>{try{localStorage.setItem("otter-watch",JSON.stringify(watch))}catch{}},[watch]);
@@ -151,6 +166,7 @@ C ─────╮
                   ` + "·  ·  ·  ·  ·  ·  ·  ·  ·" + String.raw`
                  [ NVDA ]  [ AAPL ]  [ MSFT ]`}</pre><div className="ice-orbit orbit-one"/><div className="ice-orbit orbit-two"/><div className="ice-platform"/><button className="ice-specimen specimen-main" aria-label="Explore NVIDIA chart" onClick={()=>{setSelected("NASDAQ:NVDA");go("Markets")}}><span className="specimen-code">SPECIMEN / 01</span><strong>NVDA</strong><small>COMPUTE SYSTEMS</small><span className="ice-crystal"/></button><button className="ice-specimen specimen-left" aria-label="Explore Apple chart" onClick={()=>{setSelected("NASDAQ:AAPL");go("Markets")}}><span className="specimen-code">02 / AAPL</span><strong>APPLE</strong><small>CONSUMER TECH</small></button><button className="ice-specimen specimen-right" aria-label="Explore Microsoft chart" onClick={()=>{setSelected("NASDAQ:MSFT");go("Markets")}}><span className="specimen-code">03 / MSFT</span><strong>MICROSOFT</strong><small>CLOUD & SOFTWARE</small></button><div className="scene-caption"><span>OTTER / FIELD NOTES</span><b>SELECT AN ICE SPECIMEN ↗</b></div></div></section>
     <MarketAtlas onChoose={ticker=>{setSelected(ticker);go("Markets")}}/>
+    <SignalMatrix onChoose={ticker=>{setSelected(ticker);go("Markets")}}/>
     <section className="otter-gesture-lab">
      <div className="otter-gesture-heading"><div><span className="eyebrow">OTTER / SPATIAL CONTROL SYSTEM</span><h2>Navigate by gesture.</h2><p>A living terrain that reacts to your pointer. Hold and flick to open the radial command wheel.</p></div><span className="flip-lab-hint">HOLD / FLICK / RIPPLE</span></div>
      <MarkingMenu className="otter-radial-menu" items={[
