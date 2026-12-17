@@ -18,3 +18,47 @@
 .stat-grid article:hover{border-color:#394a6b}
 .stock-main:focus-visible,.sidebar nav button:focus-visible,.btn-primary:focus-visible,.btn-quiet:focus-visible,.text-link:focus-visible,.tool-button:focus-visible{outline:2px solid #a69cff;outline-offset:3px}
 @media(max-width:760px){.panel-head{align-items:flex-start}.panel-head h2{font-size:16px}.panel-subtitle{max-width:34ch}.tv-widget{min-height:320px}.footer{align-items:flex-start}}
+
+
+/* IGLOO-INSPIRED FROZEN FIELD — original Stock Otter art direction */
+.app{background:radial-gradient(ellipse at 70% -10%,#b5e8ff20,transparent 36%),radial-gradient(ellipse at 15% 32%,#6ca8d00c,transparent 38%),#080f19}
+.sidebar{background:linear-gradient(180deg,#0d1b29f5,#09131ff7);border-right-color:#294052}
+.brand-icon{background:linear-gradient(145deg,#d9f6ff,#6fa6c7);box-shadow:0 8px 30px #9ddfff35;color:#142c3d}
+.sidebar nav button.active,.sidebar nav button:hover{background:linear-gradient(100deg,#a8dfff19,#72c7e212);border-color:#a6d9f02c}
+.sidebar nav button.active svg{color:#a8def5}
+.app .eyebrow,.side-label{color:#8eafc5}
+.topbar{background:#091522e8;border-bottom-color:#294052}
+.market-open{border-color:#38536a;background:#102234;color:#b5ccdc}
+.pulse-dot{background:#82e0d0;box-shadow:0 0 0 4px #82e0d01c}
+.hero{min-height:340px;padding:42px 45px;border-color:#91c9e64a;background:radial-gradient(ellipse at 76% 43%,#c4f0ff35,transparent 31%),linear-gradient(112deg,#152b3c 0%,#17384c 52%,#102c40 100%);box-shadow:0 24px 70px #0005,inset 0 1px #e6f8ff20}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#d7f4ff 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,black)}
+.hero-kicker{color:#c3eaff}.hero h2 em{color:#b8eaff}.hero p{color:#bdd0df}
+.hero-graphic{height:290px;width:47%;isolation:isolate;perspective:900px;--px:0;--py:0}
+.ice-orbit{position:absolute;aspect-ratio:1;border:1px solid #c5f1ff48;border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg);box-shadow:0 0 35px #8bdcff12}
+.orbit-one{width:330px}.orbit-two{width:255px;border-style:dashed;opacity:.65}
+.ice-platform{position:absolute;width:330px;height:80px;bottom:24px;border-radius:50%;background:radial-gradient(ellipse,#a6e5ff36,transparent 68%);filter:blur(8px);transform:rotateX(68deg)}
+.ice-specimen{position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;color:#eafaff;border:1px solid #e0f7ff77;background:linear-gradient(145deg,#dff8ff52,#8dc4e02c 48%,#28516a88);backdrop-filter:blur(9px);box-shadow:inset 1px 1px #fff9,inset -12px -14px 28px #071a2d4d,0 20px 50px #06152180;clip-path:polygon(15% 0,85% 0,100% 20%,100% 80%,82% 100%,12% 100%,0 79%,0 18%);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .3s,border-color .3s;cursor:pointer}
+.ice-specimen:hover{filter:brightness(1.22);border-color:#fff;z-index:5}
+.ice-specimen strong{font:600 25px 'Space Grotesk';letter-spacing:.04em;text-shadow:0 2px 15px #153d59}
+.ice-specimen small,.specimen-code{font:600 8px 'DM Sans';letter-spacing:.17em;color:#d4f1ff}
+.specimen-code{margin-bottom:13px;opacity:.8}
+.specimen-main{width:168px;height:188px;left:calc(50% - 84px);top:40px;z-index:3;transform:translate(calc(var(--px)*-14px),calc(var(--py)*-12px)) rotateY(calc(var(--px)*-8deg)) rotateX(calc(var(--py)*7deg))}
+.specimen-left{width:132px;height:145px;left:3%;top:94px;transform:translate(calc(var(--px)*-22px),calc(var(--py)*-14px)) rotateY(18deg) rotateZ(-8deg);opacity:.85}
+.specimen-right{width:143px;height:158px;right:0;top:82px;transform:translate(calc(var(--px)*19px),calc(var(--py)*-18px)) rotateY(-19deg) rotateZ(7deg);opacity:.88}
+.specimen-left strong,.specimen-right strong{font-size:16px}
+.ice-crystal{position:absolute;right:17px;top:21px;width:25px;height:45px;background:linear-gradient(140deg,#f1fdffad,#9edfff16);clip-path:polygon(50% 0,100% 34%,72% 100%,18% 83%,0 30%);filter:drop-shadow(0 0 12px #c6f4ff)}
+.scene-caption{position:absolute;left:2%;right:2%;bottom:3px;display:flex;justify-content:space-between;gap:12px;color:#a6d6ec;font:600 8px 'DM Sans';letter-spacing:.16em}
+.scene-caption b{color:#e2f7ff}
+.stat-grid article,.panel{border-color:#2a4052;background:linear-gradient(145deg,#122234ed,#0b1724f2)}
+.panel{box-shadow:0 14px 42px #0003,inset 0 1px #d5f3ff08}
+.stock-card{background:#102031;border-color:#294153}.stock-card:hover{border-color:#8ac8e2}
+.ticker-avatar{border-color:#4b6c81;background:#19354a;color:#c7efff}
+.btn-primary{background:linear-gradient(110deg,#5b9fbe,#4e83a5);border-color:#a7e4ff55;box-shadow:0 8px 22px #4e9ec333}
+.btn-quiet,.chart-actions button,.chart-actions a,.tool-button{background:#14283a;border-color:#38536a;color:#c5d9e8}
+.text-link,.learn-panel a,.table-wrap a{color:#9edcf4}
+.learn-panel{background:radial-gradient(circle at 95% 0%,#83cce51c,transparent 42%),#112235}
+.learn-icon{background:#8acbe522;color:#aeeaff}
+.compare-picks button{border-color:#557c96;background:#18364b;color:#d4f1ff}
+.trade-form{border-color:#3e6079;background:#12263a}.footer{border-top-color:#294052}
+@media(max-width:760px){.hero{min-height:290px;padding:26px 22px}.hero-graphic{width:65%;right:-6%;opacity:.62}.specimen-main{width:130px;height:152px;left:calc(50% - 65px)}.specimen-left{width:102px;height:120px}.specimen-right{width:112px;height:128px}.scene-caption{font-size:7px}.ice-orbit.orbit-one{width:240px}.ice-orbit.orbit-two{width:190px}}
+@media(prefers-reduced-motion:reduce){.ice-specimen,.stock-card,.panel,.sidebar{transition:none!important}.ice-specimen{transform:none!important}}
