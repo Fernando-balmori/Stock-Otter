@@ -25,13 +25,15 @@ jobs:
           node-version: 20
       - name: Install project dependencies
         run: npm install
+      - name: Initialize shadcn with the Radix component library
+        run: npx shadcn@latest init --base radix --yes --force --cwd frontend
       - name: Install official Kokonut UI component
-        run: npx shadcn@latest add @kokonutui/metric-card --yes --cwd frontend
+        run: npx shadcn@latest add https://kokonutui.com/r/metric-card.json --yes --cwd frontend
       - name: Commit installed component
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A frontend/src/components/kokonutui/metric-card.tsx package.json package-lock.json frontend/package.json frontend/package-lock.json
+          git add -A frontend package.json package-lock.json
           if git diff --cached --quiet; then
             echo "No generated component changes to commit."
           else
