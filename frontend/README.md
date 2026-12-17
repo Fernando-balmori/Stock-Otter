@@ -1,14 +1,16 @@
 # Stock Otter React migration
 
-This is the new React + Vite + Tailwind CSS v4 frontend foundation.
+This is the React + Vite + Tailwind CSS v4 frontend.
 
 - React 19 and Vite
 - Tailwind CSS v4 via the official Vite plugin
 - Motion for React animations
 - Lucide icons
-- Kokonut UI shadcn registry configured in `components.json`
+- Kokonut UI components and shadcn registry configuration
 
-The previous full dashboard is preserved at `../legacy.html` and embedded while the feature-by-feature migration proceeds. This avoids losing localStorage data, charts, quote refresh, alerts, portfolio tools, and existing routes during the transition.
+The previous full dashboard is preserved at `../legacy.html` and embedded while the feature-by-feature migration proceeds. This protects existing charts, quote refresh, alerts, portfolio tools, and local browser data during the transition.
+
+## Development
 
 Run from the repository root:
 
@@ -20,12 +22,15 @@ npm run dev -- --config frontend/vite.config.js frontend
 Build:
 
 ```bash
-npx vite build --config frontend/vite.config.js frontend
+npm run build
 ```
 
-The public root remains on the stable classic dashboard until the React build and Pages deployment path are verified.
+## GitHub Pages deployment
 
+**Important:** In the repository's Settings → Pages → Build and deployment, set **Source** to **GitHub Actions**. Do not use "Deploy from a branch": that publishes the repository's original root `index.html` instead of the React build.
+
+The workflow at `.github/workflows/pages.yml` builds the Vite app into the repository-root `dist/` directory and deploys that artifact to GitHub Pages. A successful build alone does not prove that Pages is configured to serve the Actions artifact; verify the deployment workflow's deploy job after changing the Pages source.
 
 ## Kokonut UI
 
-Stock Otter now includes the official MIT-licensed Kokonut UI **Action Search Bar** component at `src/components/kokonutui/action-search-bar.tsx`. It powers the animated command palette in the top bar (⌘K / Ctrl+K). The upstream registry entry is `https://kokonutui.com/r/action-search-bar.json`; the `@kokonutui` registry is configured in `components.json` for future components. The project includes the required `cn` helper and Vite `@/` alias.
+Stock Otter includes official Kokonut UI components in `src/components/kokonutui/`, including the Action Search Bar used by the command palette (⌘K / Ctrl+K) and the Bento Grid workspace. The `@kokonutui` registry is configured in `components.json`.
