@@ -1037,3 +1037,9 @@ body{
 .screen-results-note span:first-child{color:#e4c78f}
 .screen-filter-group button:focus-visible,.screen-saved-toggle:focus-visible,.screen-sort select:focus-visible{outline:2px solid #f1d59d;outline-offset:2px}
 @media(max-width:620px){.screen-filter-deck{gap:9px;padding:9px}.screen-filter-group{width:100%;flex-wrap:wrap}.screen-saved-toggle{margin-left:0}.screen-sort{margin-left:auto}.screen-results-note{flex-wrap:wrap;justify-content:flex-start}.screen-results-note span:last-child{margin-left:auto}}
+
+
+.watch-sort-control{display:flex;align-items:center;gap:8px;color:#7e9caa;font:700 8px 'IBM Plex Mono';letter-spacing:.12em}
+.watch-sort-control select{padding:9px 11px;border:1px solid #416b61;border-radius:7px;background:#102b2a;color:#c7e9dc;font:11px 'DM Sans'}
+.watch-sort-control select:focus-visible{outline:2px solid #9be2c8;outline-offset:2px}
+@media(max-width:520px){.watch-sort-control{width:100%;justify-content:flex-end}.watch-sort-control select{flex:1;max-width:180px}}
