@@ -20,6 +20,5 @@
   "registries": {
     "@kokonutui": "https://kokonutui.com/r/{name}.json"
   },
-  "base": "radix",
   "iconLibrary": "lucide"
 }
