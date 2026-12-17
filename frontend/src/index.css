@@ -42,9 +42,9 @@
 .ice-specimen strong{font:600 25px 'Space Grotesk';letter-spacing:.04em;text-shadow:0 2px 15px #153d59}
 .ice-specimen small,.specimen-code{font:600 8px 'DM Sans';letter-spacing:.17em;color:#d4f1ff}
 .specimen-code{margin-bottom:13px;opacity:.8}
-.specimen-main{width:168px;height:188px;left:calc(50% - 84px);top:40px;z-index:3;transform:translate(calc(var(--px)*-14px),calc(var(--py)*-12px)) rotateY(calc(var(--px)*-8deg)) rotateX(calc(var(--py)*7deg))}
-.specimen-left{width:132px;height:145px;left:3%;top:94px;transform:translate(calc(var(--px)*-22px),calc(var(--py)*-14px)) rotateY(18deg) rotateZ(-8deg);opacity:.85}
-.specimen-right{width:143px;height:158px;right:0;top:82px;transform:translate(calc(var(--px)*19px),calc(var(--py)*-18px)) rotateY(-19deg) rotateZ(7deg);opacity:.88}
+.specimen-main{width:168px;height:188px;left:calc(50% - 84px);top:40px;z-index:3;transform:translate(var(--tx,0px),var(--ty,0px)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.specimen-left{width:132px;height:145px;left:3%;top:94px;transform:translate(var(--lx,0px),var(--ly,0px)) rotateY(18deg) rotateZ(-8deg);opacity:.85}
+.specimen-right{width:143px;height:158px;right:0;top:82px;transform:translate(var(--rx2,0px),var(--ry2,0px)) rotateY(-19deg) rotateZ(7deg);opacity:.88}
 .specimen-left strong,.specimen-right strong{font-size:16px}
 .ice-crystal{position:absolute;right:17px;top:21px;width:25px;height:45px;background:linear-gradient(140deg,#f1fdffad,#9edfff16);clip-path:polygon(50% 0,100% 34%,72% 100%,18% 83%,0 30%);filter:drop-shadow(0 0 12px #c6f4ff)}
 .scene-caption{position:absolute;left:2%;right:2%;bottom:3px;display:flex;justify-content:space-between;gap:12px;color:#a6d6ec;font:600 8px 'DM Sans';letter-spacing:.16em}
