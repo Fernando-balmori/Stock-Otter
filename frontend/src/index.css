@@ -637,3 +637,32 @@ body{
 @media(max-width:1050px){.otter-flip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.otter-flip-grid>*:last-child{grid-column:1/-1}}
 @media(max-width:620px){.otter-flip-lab{padding:18px 12px 22px}.otter-flip-heading{align-items:start;flex-direction:column}.otter-flip-grid{grid-template-columns:1fr;gap:28px}.otter-flip-grid>*:last-child{grid-column:auto}.otter-flip-card{width:min(100%,270px)!important}}
 @media(prefers-reduced-motion:reduce){.otter-flip-card{scroll-behavior:auto}}
+
+/* SPATIAL CONTROL SYSTEM — living terrain + gesture-driven radial navigation */
+.otter-gesture-lab{position:relative;margin:28px 0;padding:24px 22px 18px;overflow:hidden;border:1px solid #78d5e044;border-radius:6px;background:radial-gradient(ellipse at 50% 0%,#3a8b9b1e,transparent 58%),linear-gradient(145deg,#0c1729,#111d32 55%,#191b37);box-shadow:inset 0 1px #e6ffff17,0 22px 60px #0003}
+.otter-gesture-heading{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:18px}
+.otter-gesture-heading h2{margin:7px 0 5px;color:#edfcff;font:600 clamp(21px,2.5vw,28px)/1.08 'Space Grotesk';letter-spacing:-.045em}
+.otter-gesture-heading p{margin:0;color:#a6bacb;font-size:11px}
+.otter-radial-menu{height:430px!important;min-height:430px!important;border:1px solid #9de7eb45!important;border-radius:4px!important;background:#071321!important;box-shadow:inset 0 0 70px #3ab4c018,0 15px 40px #0003}
+.otter-radial-menu>div:first-child{height:100%;min-height:0}
+.otter-topo-field{height:100%!important;min-height:0!important;width:100%;background:radial-gradient(ellipse at 50% 50%,#14354a,#0a1729 70%)!important;color:#8ce5e4!important}
+.otter-topo-field canvas{opacity:.9!important;mask-image:radial-gradient(ellipse at center,#000 20%,#000b 62%,transparent 100%)!important}
+.otter-topo-content{position:relative;display:flex;width:min(560px,90%);min-height:330px;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;pointer-events:none}
+.topo-coordinate,.topo-coordinate-bottom{color:#8ad6dc;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.17em}
+.topo-coordinate{position:absolute;top:15px;left:15px}
+.topo-coordinate-bottom{position:absolute;bottom:8px;right:8px;color:#638e9c;font-size:7px}
+.topo-crosshair{display:grid;place-items:center;width:39px;height:39px;margin-bottom:13px;border:1px solid #86e5e75c;border-radius:50%;background:#a6ffff0c;color:#c5ffff;font-size:22px;box-shadow:0 0 28px #69e9e735}
+.otter-topo-content h3{margin:0;color:#e8fbff;font:600 clamp(25px,4vw,43px)/.98 'Space Grotesk';letter-spacing:-.055em}
+.otter-topo-content h3 em{color:#85e7df;font-style:normal}
+.otter-topo-content p{max-width:390px;margin:13px auto 0;color:#a8c4d1;font-size:11px;line-height:1.7}
+.topo-gesture-hint{display:flex;align-items:center;gap:9px;margin-top:22px;color:#a4dfe2;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.11em}
+.topo-gesture-hint i{width:3px;height:3px;border-radius:50%;background:#70d9d4;box-shadow:0 0 8px #70d9d4}
+.otter-radial-menu [role="menu"]{z-index:10}
+.otter-radial-menu [role="menu"]>div:first-child{border-color:#5f9da8!important;background:#0d2435!important;box-shadow:0 15px 55px #000a,0 0 35px #65e7e52b!important}
+.otter-radial-menu [role="menu"] [role="menuitem"]{color:#a7eff0!important}
+.otter-radial-menu [role="menu"] [role="menuitem"][aria-label]{filter:drop-shadow(0 0 8px #8df3ef38)}
+.otter-radial-menu button[data-marking-trigger]{border-color:#7ed9db5e!important;background:#102d40!important;color:#c4f4f1!important;font:600 9px 'IBM Plex Mono',monospace!important;letter-spacing:.1em!important}
+.otter-radial-menu button[data-marking-trigger]:hover{background:#1b4858!important}
+.otter-gesture-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#789cab;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+@media(max-width:650px){.otter-gesture-lab{padding:18px 12px 14px}.otter-gesture-heading{align-items:start;flex-direction:column}.otter-radial-menu{height:390px!important;min-height:390px!important}.otter-topo-content{min-height:300px;padding:12px}.topo-gesture-hint{flex-wrap:wrap;justify-content:center;gap:6px;font-size:7px}.otter-gesture-foot{flex-direction:column;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.otter-topo-field{--reduce-motion:1}}
