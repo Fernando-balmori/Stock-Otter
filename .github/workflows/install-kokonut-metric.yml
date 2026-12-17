@@ -25,10 +25,8 @@ jobs:
           node-version: 20
       - name: Install project dependencies
         run: npm install
-      - name: Initialize shadcn with the Radix component library
-        run: npx shadcn@latest init --template vite --base radix --yes --force --reinstall --no-monorepo --cwd frontend
       - name: Install official Kokonut UI component
-        run: npx shadcn@latest add https://kokonutui.com/r/metric-card.json --yes --cwd frontend
+        run: npx shadcn@3.8.5 add @kokonutui/metric-card --yes --cwd frontend
       - name: Verify the Kokonut component was installed
         run: test -n "$(find frontend -type f -iname '*metric-card*' -print -quit)"
       - name: Commit installed component
