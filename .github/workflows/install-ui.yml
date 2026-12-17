@@ -24,7 +24,7 @@ jobs:
           cache: npm
       - run: npm install
       - name: Install Kokonut UI and Magic UI registry components
-        run: npx --yes shadcn@latest add @kokonutui/metric-card @kokonutui/card-flip @kokonutui/topo-background @kokonutui/marking-menu @magicui/number-ticker @magicui/marquee @magicui/border-beam @magicui/animated-grid-pattern --yes --cwd frontend
+        run: npx --yes shadcn@latest add @kokonutui/metric-card @kokonutui/card-flip @kokonutui/topo-background @kokonutui/marking-menu @kokonutui/caustics-background @magicui/number-ticker @magicui/marquee @magicui/border-beam @magicui/animated-grid-pattern --yes --cwd frontend
       - name: Commit installed registry components
         run: |
           git config user.name "github-actions[bot]"
