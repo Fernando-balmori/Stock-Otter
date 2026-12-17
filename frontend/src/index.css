@@ -1043,3 +1043,11 @@ body{
 .watch-sort-control select{padding:9px 11px;border:1px solid #416b61;border-radius:7px;background:#102b2a;color:#c7e9dc;font:11px 'DM Sans'}
 .watch-sort-control select:focus-visible{outline:2px solid #9be2c8;outline-offset:2px}
 @media(max-width:520px){.watch-sort-control{width:100%;justify-content:flex-end}.watch-sort-control select{flex:1;max-width:180px}}
+
+
+.screen-empty-state{display:grid;justify-items:center;gap:8px;padding:35px 14px;text-align:center}
+.screen-empty-state>span{display:grid;place-items:center;width:40px;height:40px;border:1px solid #80683e;border-radius:50%;background:#342b1d;color:#e5c789;font-size:23px}
+.screen-empty-state b{color:#ead8b4;font:600 14px 'Space Grotesk'}
+.screen-empty-state small{color:#a99573;font-size:11px}
+.screen-empty-state button{margin-top:5px;padding:8px 11px;border:1px solid #9a7b49;border-radius:6px;background:#4b3b22;color:#ffe8b7;font:700 8px 'IBM Plex Mono';letter-spacing:.1em}
+.screen-empty-state button:hover{background:#68502c}
