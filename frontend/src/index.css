@@ -1021,3 +1021,19 @@ body{
 @media(max-width:900px){.stage-markets{grid-template-columns:1fr}.stage-visual{min-height:220px}.market-radar{width:190px;height:190px}.stage-portfolio{grid-template-columns:1fr}.watch-stage-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.module-stage{border-radius:14px}.stage-main,.stage-news,.stage-watchlist,.stage-screener,.stage-compare,.stage-portfolio{padding:22px 18px}.module-stage h2{font-size:32px}.stage-news{padding-bottom:0}.news-stage-body{grid-template-columns:1fr;gap:8px;padding:12px 0 17px}.news-cover-art{width:100%;height:150px}.news-cover-orbit{width:130px;height:130px}.news-cover-orbit.orbit-b{width:165px;height:165px}.news-cover-core{width:62px;height:62px;font-size:36px}.news-stage-foot{flex-wrap:wrap;gap:9px 15px;padding:11px 0}.watch-stage-heading,.scan-stage-top,.compare-stage-heading{align-items:flex-start}.watch-stage-count{padding:10px}.watch-stage-count strong{font-size:36px}.watch-stage-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.watch-stage-strip>button{padding:11px}.scan-console{grid-template-columns:1fr;gap:8px}.scan-console label{min-height:38px}.scan-state{justify-self:start}.scan-counter{padding:9px 12px}.scan-counter b{font-size:36px}.compare-stage-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-stage-slots>div{min-height:95px}.compare-stage-meter{padding:10px}.compare-stage-meter b{font-size:34px}.compare-stage-bottom{align-items:flex-start;flex-direction:column}.compare-stage-bottom select{width:100%;max-width:none}.portfolio-stamp{margin:12px 0 0}.portfolio-stage-ledger b{font-size:25px}.watch-stage-bottom{align-items:flex-start;gap:8px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.radar-ring.ring-b,.radar-sweep{animation:none}.watch-stage-strip>button{transition:none}}
+
+
+/* SCREENER — actual research controls, not decorative filters */
+.screen-filter-deck{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:11px 12px;border:1px solid #80683e88;border-radius:9px;background:linear-gradient(100deg,#191f26,#201d18)}
+.screen-filter-group{display:flex;align-items:center;gap:5px}
+.screen-filter-group>span,.screen-sort>span{margin-right:5px;color:#a9946c;font:700 8px 'IBM Plex Mono';letter-spacing:.13em}
+.screen-filter-group button,.screen-saved-toggle{padding:7px 9px;border:1px solid #63563e;border-radius:6px;background:#1a2229;color:#b9a783;font:700 8px 'IBM Plex Mono';letter-spacing:.07em;transition:background .18s,border-color .18s,color .18s}
+.screen-filter-group button:hover,.screen-filter-group button.active{border-color:#e3c17f;background:#58472a;color:#fff0ce}
+.screen-saved-toggle{display:flex;align-items:center;gap:7px;margin-left:auto}
+.screen-saved-toggle.active{border-color:#b99a61;background:#5b4828;color:#ffe4ad}
+.screen-sort{display:flex;align-items:center;gap:7px}
+.screen-sort select{padding:7px 9px;border:1px solid #63563e;border-radius:6px;background:#1a2229;color:#e8d8b7;font:10px 'DM Sans'}
+.screen-results-note{display:flex;justify-content:space-between;gap:12px;margin:13px 0 8px;color:#a18d6a;font:700 8px 'IBM Plex Mono';letter-spacing:.12em}
+.screen-results-note span:first-child{color:#e4c78f}
+.screen-filter-group button:focus-visible,.screen-saved-toggle:focus-visible,.screen-sort select:focus-visible{outline:2px solid #f1d59d;outline-offset:2px}
+@media(max-width:620px){.screen-filter-deck{gap:9px;padding:9px}.screen-filter-group{width:100%;flex-wrap:wrap}.screen-saved-toggle{margin-left:0}.screen-sort{margin-left:auto}.screen-results-note{flex-wrap:wrap;justify-content:flex-start}.screen-results-note span:last-child{margin-left:auto}}
