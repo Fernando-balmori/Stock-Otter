@@ -820,3 +820,31 @@ body{
  .route-console,.workspace-index button{transition:none;transform:none!important}
  .route-surface-ripple{animation-duration:450ms}
 }
+
+
+/* Tactile depth on actual research surfaces, not just the landing page */
+.stock-card,.compare-chart,.portfolio-stats article,.panel.learn-panel,.news-signal-row span{
+ position:relative;overflow:hidden;isolation:isolate;
+ transform:perspective(850px) rotateX(var(--surface-rx,0deg)) rotateY(var(--surface-ry,0deg));
+ transform-style:preserve-3d;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.stock-card:after,.compare-chart:after,.portfolio-stats article:after,.panel.learn-panel:after,.news-signal-row span:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.7;
+ background:radial-gradient(230px circle at var(--surface-x,50%) var(--surface-y,50%),#8cf8ec20,transparent 72%);
+}
+.stock-card>* ,.compare-chart>* ,.portfolio-stats article>* ,.panel.learn-panel>* ,.news-signal-row span>*{
+ position:relative;z-index:1;
+}
+.stock-card:hover,.compare-chart:hover,.portfolio-stats article:hover,.panel.learn-panel:hover,.news-signal-row span:hover{
+ border-color:#79dcd78c;
+ box-shadow:0 16px 38px #03131e30,0 0 26px #45d9d41c;
+}
+.stock-card:active,.compare-chart:active{transition-duration:.08s}
+.news-signal-row span{cursor:default}
+@media(hover:none){
+ .stock-card,.compare-chart,.portfolio-stats article,.panel.learn-panel,.news-signal-row span{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .stock-card,.compare-chart,.portfolio-stats article,.panel.learn-panel,.news-signal-row span{transition:none;transform:none!important}
+}
