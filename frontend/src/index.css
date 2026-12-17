@@ -376,3 +376,120 @@ tbody tr:hover{background:#b4d2df09}
 /* News workspace */
 .news-intro{position:relative;overflow:hidden}.news-intro:after{content:"";position:absolute;inset:auto -8% -80% 35%;height:220px;background:radial-gradient(ellipse,rgba(121,179,207,.12),transparent 68%);pointer-events:none}.news-signal-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.news-signal-row span{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line,rgba(160,190,210,.16));border-radius:999px;color:var(--muted);font:600 9px/1.2 ui-monospace,monospace;letter-spacing:.1em}.news-signal-row .pulse-dot{width:6px;height:6px}.news-feed-panel .tv-widget{min-height:560px}.news-feed-panel .tradingview-widget-container__widget{height:100%}.route-news .route-console-art{color:#9fc4d8}
 @media(max-width:700px){.news-signal-row{gap:7px}.news-signal-row span{font-size:8px;padding:7px 9px}.news-feed-panel .tv-widget{min-height:520px}}
+
+
+/* PRISMATIC FIELD / richer Stock Otter colour language */
+:root{
+ --otter-cyan:#69e4ef;--otter-blue:#6fa8ff;--otter-violet:#ad8cff;
+ --otter-pink:#ff8dc7;--otter-lime:#b8ee7a;--otter-amber:#ffc978;
+ --otter-teal:#65e0c2;
+}
+.app{
+ background:
+  radial-gradient(ellipse at 82% 4%,#7d6bff1d,transparent 28%),
+  radial-gradient(ellipse at 4% 48%,#19c9d10d,transparent 32%),
+  radial-gradient(ellipse at 88% 72%,#ff7ac70b,transparent 30%),
+  #080f19;
+}
+.sidebar{background:linear-gradient(180deg,#101d31f7 0%,#0a1422f9 52%,#11162af7 100%)}
+.brand-icon{background:linear-gradient(135deg,#a8f4ef 0%,#6aaeff 48%,#a78bfa 100%);box-shadow:0 0 0 1px #d8ffff30,0 8px 34px #5dbce955}
+.sidebar nav button:nth-child(1) svg{color:#8ed8ff}
+.sidebar nav button:nth-child(2) svg{color:#72e4e0}
+.sidebar nav button:nth-child(3) svg{color:#ff9bd0}
+.sidebar nav button:nth-child(4) svg{color:#b79aff}
+.sidebar nav button:nth-child(5) svg{color:#ffd080}
+.sidebar nav button:nth-child(6) svg{color:#9ee783}
+.sidebar nav button:nth-child(7) svg{color:#82b5ff}
+.sidebar nav button.active{background:linear-gradient(100deg,#5fc8e51c,#9c83ff19,#ff8ec40b);border-color:#9bdcf044;box-shadow:inset 2px 0 #83e9e9,0 5px 22px #0002}
+.page-title h1{background:linear-gradient(100deg,#f3fbff 0%,#b5e9ff 35%,#c7b5ff 68%,#ffc3df 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-title:after{color:#83b8d2}
+.market-open{border-color:#4b6c82;background:linear-gradient(110deg,#102b3c,#1c2340);color:#c4eaff}
+.hero{
+ border-color:#6db9dc66;
+ background:
+  radial-gradient(ellipse at 78% 28%,#67e5ee32,transparent 27%),
+  radial-gradient(ellipse at 88% 88%,#ad83ff2c,transparent 34%),
+  radial-gradient(ellipse at 45% 120%,#ff8fc51b,transparent 42%),
+  linear-gradient(112deg,#142c42 0%,#163b51 48%,#20264a 100%);
+}
+.hero h2 em{background:linear-gradient(90deg,#8feaff,#b5a1ff 60%,#ffb4d7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-kicker{color:#9ceef0}
+.hero .btn-primary{background:linear-gradient(105deg,#73e2dd,#7eafff 55%,#b28bff);color:#07141d;border:0;box-shadow:0 8px 30px #67d8e844}
+.hero .btn-quiet{border-color:#8ecde655;background:#a4e5f00d}
+.panel,.stat-grid article{
+ border-color:#345064;
+ background:linear-gradient(145deg,#13283aef,#101a2cf5 65%,#17182cf5);
+ box-shadow:inset 0 1px #e8fbff0d,0 15px 44px #0003;
+}
+.panel:nth-of-type(3n+1){--panel-accent:var(--otter-cyan)}
+.panel:nth-of-type(3n+2){--panel-accent:var(--otter-violet)}
+.panel:nth-of-type(3n){--panel-accent:var(--otter-pink)}
+.panel:after{background:linear-gradient(90deg,transparent,var(--panel-accent,#8edfff88),transparent);opacity:.55}
+.panel-head .eyebrow{color:var(--panel-accent,#9bd9ed)}
+.panel h2{color:#edf8ff}
+.learn-panel{background:radial-gradient(circle at 92% 0%,#70e1d326,transparent 40%),linear-gradient(145deg,#132f36,#111c2c)}
+.learn-icon{background:linear-gradient(135deg,#5edec533,#76c5ff2c);color:#91f0dc;border:1px solid #78e7d344}
+.atlas-card.ice-blue{background:linear-gradient(145deg,#16465a,#12263c 72%);border-color:#4ab8d866}
+.atlas-card.ice-cyan{background:linear-gradient(145deg,#124b50,#102b35 72%);border-color:#4de0ce55}
+.atlas-card.ice-violet{background:linear-gradient(145deg,#37305d,#1b2340 72%);border-color:#a88bff66}
+.atlas-card.ice-mint{background:linear-gradient(145deg,#244c43,#122d32 72%);border-color:#86e6a466}
+.atlas-card.ice-steel{background:linear-gradient(145deg,#34475c,#17283a 72%);border-color:#82b8ed66}
+.atlas-card.ice-deep{background:linear-gradient(145deg,#51402f,#232b39 72%);border-color:#ffc97866}
+.atlas-card.ice-blue .atlas-orb{background:radial-gradient(circle at 35% 25%,#d4faff,#59d6ee66 36%,transparent 73%);box-shadow:0 0 34px #53d9ee55}
+.atlas-card.ice-cyan .atlas-orb{background:radial-gradient(circle at 35% 25%,#d2fff5,#4ee3c566 36%,transparent 73%);box-shadow:0 0 34px #4ee3c555}
+.atlas-card.ice-violet .atlas-orb{background:radial-gradient(circle at 35% 25%,#f0e2ff,#a58aff66 36%,transparent 73%);box-shadow:0 0 34px #a58aff55}
+.atlas-card.ice-mint .atlas-orb{background:radial-gradient(circle at 35% 25%,#e0ffe6,#8be5a866 36%,transparent 73%);box-shadow:0 0 34px #8be5a855}
+.atlas-card.ice-steel .atlas-orb{background:radial-gradient(circle at 35% 25%,#e2f3ff,#83b8ed66 36%,transparent 73%);box-shadow:0 0 34px #83b8ed55}
+.atlas-card.ice-deep .atlas-orb{background:radial-gradient(circle at 35% 25%,#fff0d6,#ffc97866 36%,transparent 73%);box-shadow:0 0 34px #ffc97855}
+.stock-card{background:linear-gradient(135deg,#142b3b,#101b2c);border-color:#35566b}
+.stock-card:nth-child(6n+1) .ticker-avatar{background:#123d4c;color:#8cecf1;border-color:#3e9aab}
+.stock-card:nth-child(6n+2) .ticker-avatar{background:#29254d;color:#c5aaff;border-color:#7663b7}
+.stock-card:nth-child(6n+3) .ticker-avatar{background:#174039;color:#9cf0c8;border-color:#448c72}
+.stock-card:nth-child(6n+4) .ticker-avatar{background:#493047;color:#ffb5d8;border-color:#a45e8b}
+.stock-card:nth-child(6n+5) .ticker-avatar{background:#473a26;color:#ffd78f;border-color:#a17b42}
+.stock-card:nth-child(6n) .ticker-avatar{background:#233b5b;color:#a8ceff;border-color:#537dae}
+.stock-card:hover{box-shadow:0 9px 28px #0004,0 0 0 1px #80d7ee30}
+.stock-card.chosen{border-color:#80e7e5;background:linear-gradient(120deg,#1b4652,#292448)}
+.ticker-avatar{transition:transform .2s,filter .2s}
+.stock-card:hover .ticker-avatar{transform:rotate(-5deg) scale(1.08);filter:brightness(1.15)}
+.btn-primary{background:linear-gradient(105deg,#65dcca,#6eaaff 55%,#a98cff);color:#08151e;border:0;box-shadow:0 8px 25px #70bfe744}
+.btn-primary:hover{filter:brightness(1.13) saturate(1.2);box-shadow:0 10px 32px #70bfe755}
+.btn-quiet,.chart-actions button,.chart-actions a,.tool-button{background:linear-gradient(110deg,#152d40,#202344);border-color:#49677e;color:#d4eaff}
+.text-link,.learn-panel a,.table-wrap a{color:#8ee7ef}
+.search-field:focus-within{border-color:#7be4e6;box-shadow:0 0 0 3px #68e1e31b}
+.compare-picks button{background:linear-gradient(110deg,#203f58,#342a57);border-color:#8277bd;color:#e5ddff}
+.compare-chart{background:linear-gradient(145deg,#14283b,#1a1d35);border-color:#425a77}
+.trade-form{background:linear-gradient(110deg,#12343d,#202443);border-color:#4b8990}
+.sell-button{background:#3d1f39;border-color:#bd648f;color:#ffc1df}
+.route-console{border-color:#4d7289;background:linear-gradient(110deg,#132f42,#172540 58%,#24203c)}
+.route-markets{background:linear-gradient(110deg,#103a4b,#15334c 55%,#29234b)}
+.route-news{background:linear-gradient(110deg,#432c4b,#1c2948 60%,#153a4a)}
+.route-watchlist{background:linear-gradient(110deg,#123e42,#142e42 60%,#17223d)}
+.route-screener{background:linear-gradient(110deg,#463a26,#202b42 60%,#1d2340)}
+.route-compare{background:linear-gradient(110deg,#3b2b55,#1e2d4a 60%,#163949)}
+.route-portfolio{background:linear-gradient(110deg,#16433d,#172f43 60%,#292344)}
+.route-console-copy .eyebrow{color:#a8dce8}
+.route-console-readout b{color:#c7f5f1}
+.signal-rail{background:linear-gradient(90deg,#16324780,#28234655,#183c3b55);border-color:#38566a}
+.signal-rail button:hover{background:#75dbe51a;color:#fff}
+.signal-rail button b{color:#d8f6ff}
+.signal-rail button em{color:#8cebe2}
+.news-intro{background:radial-gradient(ellipse at 88% 0%,#ff89c529,transparent 36%),linear-gradient(120deg,#182d48,#25203e)}
+.news-feed-panel{background:linear-gradient(145deg,#142a3e,#171d35)}
+.news-signal-row span{border-color:#517187;background:linear-gradient(110deg,#163c4c,#292445);color:#c3e6ef}
+.news-signal-row span:first-child{color:#9cf0dc}
+.workspace-index{border-color:#405b70;background:linear-gradient(110deg,#102c3c,#1b203a,#132d32)}
+.workspace-index>button:hover,.workspace-index>button.current{background:linear-gradient(135deg,#6be2dc1a,#8e8bff1b,#ff92c514);box-shadow:inset 0 2px #8be8e4}
+.workspace-index>button:nth-of-type(1) small{color:#83e5ed}
+.workspace-index>button:nth-of-type(2) small{color:#ff9ed2}
+.workspace-index>button:nth-of-type(3) small{color:#b6a1ff}
+.workspace-index>button:nth-of-type(4) small{color:#a7e98a}
+.workspace-index>button:nth-of-type(5) small{color:#ffc978}
+::selection{background:#86e9e9;color:#08151d}
+@keyframes otter-aurora-drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:760px){
+ .hero{background:radial-gradient(ellipse at 80% 25%,#67e5ee26,transparent 30%),linear-gradient(125deg,#142c42,#20264a)}
+ .page-title h1{font-size:clamp(25px,7vw,34px)}
+ .route-console{background:linear-gradient(120deg,#15364a,#20213f)}
+}
+@media(prefers-reduced-motion:reduce){.ticker-avatar,.stock-card,.btn-primary{transition:none!important}}
