@@ -602,3 +602,38 @@ body{
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* INTERACTIVE SPECIMEN DECK — Kokonut UI 3D Flick Cards */
+.otter-flip-lab{position:relative;margin:25px 0 28px;padding:24px 22px 28px;border:1px solid #6ccbd42b;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#6fe1d91b,transparent 50%),linear-gradient(125deg,#102b3c,#171e39 55%,#20213b);box-shadow:inset 0 1px #e6fcff16,0 20px 55px #0003}
+.otter-flip-lab:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background:linear-gradient(90deg,transparent 49.8%,#9ee8ef0c 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 38px,#9ee8ef09 39px)}
+.otter-flip-heading{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+.otter-flip-heading h2{margin:7px 0 5px;font:600 clamp(20px,2.4vw,27px)/1.1 'Space Grotesk';letter-spacing:-.04em;color:#e9fbff}
+.otter-flip-heading p{margin:0;color:#9bb2c6;font-size:11px}
+.flip-lab-hint{flex-shrink:0;padding:7px 10px;border:1px solid #75cdd34a;border-radius:3px;color:#a8e9e9;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.13em}
+.otter-flip-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);justify-items:center;align-items:center;padding:8px 0 16px}
+.otter-flip-card{width:min(100%,260px)!important;aspect-ratio:7/10!important;touch-action:pan-y}
+.otter-flip-card:focus-visible{outline:2px solid #a3f3f0;outline-offset:7px}
+.otter-flip-face{border:1px solid #9edce65c!important;border-radius:5px!important;background:#102234!important;color:#eafaff!important;box-shadow:0 20px 45px #0005,inset 0 1px #fff2}
+.flip-card-inner{position:relative;display:flex;width:100%;height:100%;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;color:#effcff;font-family:'Space Grotesk',sans-serif}
+.flip-card-inner:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#fff1,transparent 34%),repeating-linear-gradient(0deg,transparent 0 25px,#d6faff0a 26px)}
+.flip-card-inner:after{content:"";position:absolute;width:190px;height:190px;right:-78px;top:75px;border:1px solid #d5ffff35;border-radius:50%;box-shadow:0 0 0 18px #d5ffff08,0 0 0 38px #d5ffff05}
+.flip-nvidia{background:radial-gradient(circle at 75% 45%,#80ed9e39,transparent 38%),linear-gradient(145deg,#102c32,#12283a 55%,#1d2440)}
+.flip-apple{background:radial-gradient(circle at 75% 45%,#9da9ff42,transparent 38%),linear-gradient(145deg,#1c2943,#272345 58%,#382443)}
+.flip-microsoft{background:radial-gradient(circle at 75% 45%,#6dcff145,transparent 38%),linear-gradient(145deg,#102f48,#1a2c48 58%,#233d4a)}
+.flip-card-code{position:relative;z-index:1;color:#b5dce1;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.14em}
+.flip-card-symbol{position:relative;z-index:1;display:grid;place-items:center;width:104px;height:104px;margin:auto auto 20px;border:1px solid #d5ffff65;border-radius:50%;background:#c9faff0b;box-shadow:0 0 55px #8be8ef1d,inset 0 0 35px #c9faff0d;color:#eaffff;font:500 49px 'Space Grotesk'}
+.flip-card-name{position:relative;z-index:1;font:700 clamp(20px,2.2vw,25px)/1 'Space Grotesk';letter-spacing:-.05em}
+.flip-card-inner>p{position:relative;z-index:1;margin:7px 0 0;color:#b3cbd6;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.09em;line-height:1.6}
+.flip-card-line{position:relative;z-index:1;height:1px;margin-top:18px;background:linear-gradient(90deg,#9debed,#9d9bff66,transparent)}
+.flip-card-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;color:#a6cbd3;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.14em}
+.flip-card-bottom span{font-size:15px;color:#d9ffff}
+.flip-card-back{justify-content:flex-start;gap:12px}
+.flip-card-back-icon{position:relative;z-index:1;display:grid;place-items:center;width:57px;height:57px;margin:12px 0 3px;border:1px solid #c9ffff66;border-radius:50%;background:#c7ffff10;color:#e4ffff;font-size:27px;box-shadow:0 0 35px #8cebf32b}
+.flip-card-back>p{font:400 11px/1.65 'DM Sans',sans-serif;letter-spacing:0;color:#d2e6ee;margin:0}
+.flip-card-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.flip-card-tags span{padding:5px 7px;border:1px solid #b9f1ef35;border-radius:2px;background:#d5ffff0b;color:#b8e4e6;font:600 7px 'IBM Plex Mono',monospace;letter-spacing:.07em}
+.flip-card-back button{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:auto;padding:10px 12px;border:1px solid #9de9e85c;border-radius:3px;background:#d2ffff12;color:#e8ffff;font:700 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;cursor:pointer;transition:background .2s,transform .2s}
+.flip-card-back button:hover{background:#a4f4ed26;transform:translateY(-2px)}
+@media(max-width:1050px){.otter-flip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.otter-flip-grid>*:last-child{grid-column:1/-1}}
+@media(max-width:620px){.otter-flip-lab{padding:18px 12px 22px}.otter-flip-heading{align-items:start;flex-direction:column}.otter-flip-grid{grid-template-columns:1fr;gap:28px}.otter-flip-grid>*:last-child{grid-column:auto}.otter-flip-card{width:min(100%,270px)!important}}
+@media(prefers-reduced-motion:reduce){.otter-flip-card{scroll-behavior:auto}}
