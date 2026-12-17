@@ -27,7 +27,7 @@ jobs:
       - name: Install project dependencies
         run: npm install
       - name: Install official Kokonut UI component
-        run: npx shadcn@3.8.5 add @kokonutui/metric-card --yes --cwd frontend
+        run: npx shadcn@3.8.5 add @kokonutui/metric-card --yes --cwd frontend --path src/components/kokonutui
       - name: Verify the Kokonut component was installed
         run: test -n "$(find frontend -type f -iname '*metric-card*' -print -quit)"
       - name: Commit installed component
