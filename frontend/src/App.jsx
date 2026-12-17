@@ -7,7 +7,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import CardFlip from "@/components/kokonutui/card-flip";
-import CausticsBackground from "@/components/kokonutui/caustics-background";
+import TopoBackground from "@/components/kokonutui/topo-background";
 import MarkingMenu from "@/components/kokonutui/marking-menu";
 
 const UNIVERSE = [
@@ -159,14 +159,9 @@ C ─────╮
       {id:"Compare",label:"Compare",icon:Activity},
       {id:"Portfolio",label:"Portfolio",icon:Wallet}
      ]} onSelect={item=>go(item.id)}>
-      <CausticsBackground title="Touch the market." className="otter-caustics-field" interactive>
-       <div className="otter-caustics-content">
-        <span className="caustics-coordinate">FIELD 042 / LIQUID SIGNAL ENGINE</span>
-        <p>Click to drop a wave. Move quickly to leave a wake. Hold or flick in a direction to open a workspace.</p>
-        <div className="caustics-gesture-hint"><span>CLICK / DROP</span><i/><span>MOVE / WAKE</span><i/><span>HOLD / NAVIGATE</span></div>
-        <span className="caustics-coordinate-bottom">12 ACTIVE WAVE SLOTS / WEBGL 2</span>
-       </div>
-      </CausticsBackground>
+      <TopoBackground className="otter-topo-field" interval={0.075} speed={0.55} interactive seed={42} labels>
+       <div className="otter-topo-content"><span className="topo-coordinate">FIELD 042 / INTERACTIVE TOPOGRAPHY</span><div className="topo-crosshair">⌖</div><h3>Move through<br/><em>the market terrain.</em></h3><p>Move your cursor to raise the contours. Click to send a ripple. Hold or flick in a direction to jump to a workspace.</p><div className="topo-gesture-hint"><span>PRESS + HOLD</span><i/> <span>CHOOSE A DIRECTION</span><i/> <span>RELEASE</span></div><div className="topo-coordinate-bottom">N 37° 46' 49.2&quot; / E 122° 25' 09.6&quot;</div></div>
+      </TopoBackground>
      </MarkingMenu>
      <div className="otter-gesture-foot"><span>RADIAL MENU / 07 DESTINATIONS</span><span>RIGHT-CLICK OR USE THE MENU BUTTON FOR KEYBOARD ACCESS</span></div>
     </section>
