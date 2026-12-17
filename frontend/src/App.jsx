@@ -7,6 +7,8 @@ import { Marquee } from "@/components/ui/marquee";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import CardFlip from "@/components/kokonutui/card-flip";
+import TopoBackground from "@/components/kokonutui/topo-background";
+import MarkingMenu from "@/components/kokonutui/marking-menu";
 
 const UNIVERSE = [
  ["AAPL","Apple","NASDAQ"],["MSFT","Microsoft","NASDAQ"],["NVDA","NVIDIA","NASDAQ"],["AMZN","Amazon","NASDAQ"],["GOOGL","Alphabet","NASDAQ"],["META","Meta Platforms","NASDAQ"],["TSLA","Tesla","NASDAQ"],["AVGO","Broadcom","NASDAQ"],["AMD","Advanced Micro Devices","NASDAQ"],["NFLX","Netflix","NASDAQ"],["COST","Costco","NASDAQ"],["PEP","PepsiCo","NASDAQ"],["ADBE","Adobe","NASDAQ"],["CSCO","Cisco","NASDAQ"],["QCOM","Qualcomm","NASDAQ"],["INTC","Intel","NASDAQ"],["TXN","Texas Instruments","NASDAQ"],["AMAT","Applied Materials","NASDAQ"],["MU","Micron","NASDAQ"],["INTU","Intuit","NASDAQ"],["ORCL","Oracle","NYSE"],["CRM","Salesforce","NYSE"],["IBM","IBM","NYSE"],["UBER","Uber","NYSE"],["DIS","Walt Disney","NYSE"],["JPM","JPMorgan Chase","NYSE"],["BAC","Bank of America","NYSE"],["GS","Goldman Sachs","NYSE"],["V","Visa","NYSE"],["MA","Mastercard","NYSE"],["WMT","Walmart","NYSE"],["HD","Home Depot","NYSE"],["KO","Coca-Cola","NYSE"],["MCD","McDonald's","NYSE"],["NKE","Nike","NYSE"],["XOM","Exxon Mobil","NYSE"],["CVX","Chevron","NYSE"],["LLY","Eli Lilly","NYSE"],["JNJ","Johnson & Johnson","NYSE"],["PFE","Pfizer","NYSE"],["PLTR","Palantir","NASDAQ"],["COIN","Coinbase","NASDAQ"],["SHOP","Shopify","NASDAQ"],["SNOW","Snowflake","NYSE"],["PANW","Palo Alto Networks","NASDAQ"],["CRWD","CrowdStrike","NASDAQ"],["SPOT","Spotify","NYSE"],["ARM","Arm Holdings","NASDAQ"],["BABA","Alibaba","NYSE"],["TM","Toyota Motor","NYSE"],["SONY","Sony Group","NYSE"],["SAP","SAP","NYSE"],["ASML","ASML","NASDAQ"],["NVO","Novo Nordisk","NYSE"],["TTE","TotalEnergies","NYSE"],["LIN","Linde","NASDAQ"],["CAT","Caterpillar","NYSE"],["GE","GE Aerospace","NYSE"],["BA","Boeing","NYSE"],["F","Ford","NYSE"],["RIVN","Rivian","NASDAQ"]
@@ -146,6 +148,23 @@ C ─────╮
                   ` + "·  ·  ·  ·  ·  ·  ·  ·  ·" + String.raw`
                  [ NVDA ]  [ AAPL ]  [ MSFT ]`}</pre><div className="ice-orbit orbit-one"/><div className="ice-orbit orbit-two"/><div className="ice-platform"/><button className="ice-specimen specimen-main" aria-label="Explore NVIDIA chart" onClick={()=>{setSelected("NASDAQ:NVDA");go("Markets")}}><span className="specimen-code">SPECIMEN / 01</span><strong>NVDA</strong><small>COMPUTE SYSTEMS</small><span className="ice-crystal"/></button><button className="ice-specimen specimen-left" aria-label="Explore Apple chart" onClick={()=>{setSelected("NASDAQ:AAPL");go("Markets")}}><span className="specimen-code">02 / AAPL</span><strong>APPLE</strong><small>CONSUMER TECH</small></button><button className="ice-specimen specimen-right" aria-label="Explore Microsoft chart" onClick={()=>{setSelected("NASDAQ:MSFT");go("Markets")}}><span className="specimen-code">03 / MSFT</span><strong>MICROSOFT</strong><small>CLOUD & SOFTWARE</small></button><div className="scene-caption"><span>OTTER / FIELD NOTES</span><b>SELECT AN ICE SPECIMEN ↗</b></div></div></section>
     <MarketAtlas onChoose={ticker=>{setSelected(ticker);go("Markets")}}/>
+    <section className="otter-gesture-lab">
+     <div className="otter-gesture-heading"><div><span className="eyebrow">OTTER / SPATIAL CONTROL SYSTEM</span><h2>Navigate by gesture.</h2><p>A living terrain that reacts to your pointer. Hold and flick to open the radial command wheel.</p></div><span className="flip-lab-hint">HOLD / FLICK / RIPPLE</span></div>
+     <MarkingMenu className="otter-radial-menu" items={[
+      {id:"Overview",label:"Overview",icon:LayoutDashboard},
+      {id:"Markets",label:"Markets",icon:CandlestickChart},
+      {id:"News",label:"News",icon:Newspaper},
+      {id:"Watchlist",label:"Watchlist",icon:Bookmark},
+      {id:"Screener",label:"Screener",icon:Filter},
+      {id:"Compare",label:"Compare",icon:Activity},
+      {id:"Portfolio",label:"Portfolio",icon:Wallet}
+     ]} onSelect={item=>go(item.id)}>
+      <TopoBackground className="otter-topo-field" interval={0.075} speed={0.55} interactive seed={42} labels>
+       <div className="otter-topo-content"><span className="topo-coordinate">FIELD 042 / INTERACTIVE TOPOGRAPHY</span><div className="topo-crosshair">⌖</div><h3>Move through<br/><em>the market terrain.</em></h3><p>Move your cursor to raise the contours. Click to send a ripple. Hold or flick in a direction to jump to a workspace.</p><div className="topo-gesture-hint"><span>PRESS + HOLD</span><i/> <span>CHOOSE A DIRECTION</span><i/> <span>RELEASE</span></div><div className="topo-coordinate-bottom">N 37° 46' 49.2&quot; / E 122° 25' 09.6&quot;</div></div>
+      </TopoBackground>
+     </MarkingMenu>
+     <div className="otter-gesture-foot"><span>RADIAL MENU / 07 DESTINATIONS</span><span>RIGHT-CLICK OR USE THE MENU BUTTON FOR KEYBOARD ACCESS</span></div>
+    </section>
     <section className="otter-flip-lab">
      <div className="otter-flip-heading"><div><span className="eyebrow">OTTER / INTERACTIVE SPECIMENS</span><h2>Get hands-on with the market.</h2><p>Grab a card, drag it sideways or flick it to reveal the other side.</p></div><span className="flip-lab-hint">3D / DRAG / FLIP</span></div>
      <div className="otter-flip-grid">
