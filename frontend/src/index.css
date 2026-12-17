@@ -116,3 +116,10 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .tv-fallback{display:grid;place-content:center;justify-items:center;gap:12px;min-height:220px;padding:24px;text-align:center;color:#a8bed0;font-size:12px;line-height:1.6}
 .tv-fallback a{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #5b8299;border-radius:8px;background:#18364b;color:#d9f4ff;text-decoration:none;font-size:11px;font-weight:700}
 .tv-fallback a:hover{background:#21465d}
+
+
+.sidebar-backdrop{display:none}
+@media(max-width:760px){
+ .sidebar-backdrop{display:block;position:fixed;inset:0;z-index:19;border:0;border-radius:0;background:#020914b8;backdrop-filter:blur(3px)}
+ .sidebar{z-index:20}
+}
