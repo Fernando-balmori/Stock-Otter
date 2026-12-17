@@ -294,3 +294,52 @@ button,.panel,.stock-card,.atlas-card{transition-timing-function:cubic-bezier(.2
 .route-portfolio{background:linear-gradient(110deg,#202a2a,#111d24 56%,#0d1821)}
 .route-console+.panel,.route-console+.stat-grid{margin-top:0}
 @media(max-width:760px){.route-console{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;padding:19px;margin:6px 0 18px}.route-console-art{right:12px;top:15px;transform:none;opacity:.65}.route-console-art pre{font-size:20px}.route-console-copy{padding-right:8px}.route-console-copy h2{max-width:24ch;font-size:17px}.route-console-copy p{max-width:45ch}.route-console-readout{display:flex;align-items:center;justify-self:stretch;min-width:0;padding:10px 0 0;border-left:0;border-top:1px solid #a9bdc72b}.route-console-readout b{margin-left:auto;font-size:12px}.route-console-readout small,.route-console-readout i{display:none}}
+
+
+/* SYSTEM-WIDE FINISH PASS / shared navigation, surfaces and responsive details */
+.workspace-index{display:grid;grid-template-columns:1.05fr repeat(4,minmax(0,1fr));gap:0;margin:0 0 23px;border:1px solid #283743;background:linear-gradient(110deg,#101b23,#0c151c);box-shadow:0 12px 30px #0002}
+.workspace-index-label{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:13px 15px;border-right:1px solid #293943}
+.workspace-index-label span{font-size:8px;letter-spacing:.16em;color:#9eb0bb}
+.workspace-index-label b{font-size:8px;letter-spacing:.08em;color:#718793}
+.workspace-index>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-width:0;padding:13px 14px;border:0;border-right:1px solid #293943;background:transparent;color:#dce7ec;text-align:left;transition:background .2s,border-color .2s}
+.workspace-index>button:last-child{border-right:0}
+.workspace-index>button:hover,.workspace-index>button.current{background:linear-gradient(145deg,#b9d8e014,#7ca4b00a);box-shadow:inset 0 2px #b8d5e355}
+.workspace-index>button small{font-size:7px;letter-spacing:.16em;color:#8198a5}
+.workspace-index>button b{font:500 13px "IBM Plex Mono",monospace;letter-spacing:-.04em}
+.workspace-index>button span{display:flex;align-items:center;gap:5px;color:#90a4ae;font-size:8px;white-space:nowrap}
+.workspace-index>button span svg{color:#c3d6df}
+.sidebar nav button{border-radius:3px;letter-spacing:.01em}
+.sidebar nav button.active{background:linear-gradient(90deg,#c3dce515,#c3dce506);border-color:#9bb8c52b;box-shadow:inset 2px 0 #b8d3df}
+.brand-icon{border-radius:4px;background:linear-gradient(145deg,#a8c9d7,#536e7b);box-shadow:0 8px 26px #91b6c522}
+.avatar{border-radius:4px;background:#1a2932;color:#c5d9e1}
+.panel,.stat-grid article,.stock-card,.compare-chart{border-radius:3px;box-shadow:inset 0 1px #e6f4fa08,0 12px 35px #00018}
+.panel{border-color:#263640;background:linear-gradient(145deg,#111d25f5,#0c151cf5)}
+.panel-head h2{font-family:"IBM Plex Mono",monospace;font-size:15px;letter-spacing:-.055em}
+.panel-subtitle{margin:7px 0 0;color:#8296a1;font-size:9px;line-height:1.7}
+.stock-card{border-color:#2b3a43;background:linear-gradient(140deg,#14212a,#101a21);transition:transform .18s,border-color .18s,background .18s}
+.stock-card:hover{transform:translateY(-2px);border-color:#7894a2;background:#172630}
+.stock-card.chosen{border-color:#a4c4d277;background:#24343e}
+.ticker-avatar{border-radius:3px;background:#1d303b;border-color:#536b78;color:#d0e3eb}
+.search-field,.tool-button,.compare-picks select,.trade-form select,.trade-form input{border-radius:3px;background:#0d171e;border-color:#334650}
+.search-field:focus-within{border-color:#a2bdc9;box-shadow:0 0 0 2px #9bb9c51a}
+.tool-button:hover,.chart-actions button:hover,.chart-actions a:hover{border-color:#9ab7c4;color:#edf6f9}
+.chart-actions button,.chart-actions a,.tool-button{border-radius:3px}
+.btn-primary{border-radius:3px;background:linear-gradient(110deg,#9bbbc9,#587f90);border-color:#b8d0d955;color:#071117;box-shadow:0 8px 22px #789aaa1c}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-quiet{border-radius:3px}
+.stat-grid article{border-radius:3px;background:linear-gradient(145deg,#14212a,#0d171e)}
+.stat-grid article>b{font-family:"IBM Plex Mono",monospace}
+table{min-width:620px}
+th{font-size:8px;letter-spacing:.15em}
+td{font-size:10px}
+td,th{border-bottom-color:#263640}
+tbody tr:hover{background:#b4d2df09}
+.row-star{border-radius:3px}
+.compare-picks button{border-radius:3px;background:#1b2b35;border-color:#637d89;color:#d8e7ed}
+.compare-chart{background:#0d171e;border-color:#2d3f49}
+.trade-form{border-radius:3px;background:#15232b;border-color:#40535d}
+.sell-button{border-radius:3px}
+.footer{border-top-color:#263640;color:#81949e}
+.text-link{color:#b5cbd5}
+@media(max-width:1050px){.workspace-index{grid-template-columns:repeat(4,minmax(0,1fr))}.workspace-index-label{grid-column:1/-1;border-right:0;border-bottom:1px solid #293943;flex-direction:row;justify-content:space-between}.workspace-index>button{border-bottom:1px solid #293943}.workspace-index>button:nth-child(5){border-right:0}}
+@media(max-width:620px){.workspace-index{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-index-label{grid-column:1/-1}.workspace-index>button:nth-child(odd){border-right:0}.workspace-index>button{padding:12px}.workspace-index>button span{font-size:7px}.workspace-index>button b{font-size:12px}}
