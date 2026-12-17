@@ -1,12 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "radix-nova",
+  "style": "new-york",
   "rsc": false,
   "tsx": true,
   "tailwind": {
     "config": "",
     "css": "src/index.css",
-    "baseColor": "neutral",
+    "baseColor": "slate",
     "cssVariables": true,
     "prefix": ""
   },
@@ -19,6 +19,5 @@
   },
   "registries": {
     "@kokonutui": "https://kokonutui.com/r/{name}.json"
-  },
-  "iconLibrary": "lucide"
+  }
 }
