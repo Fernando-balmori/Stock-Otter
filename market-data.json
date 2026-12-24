@@ -1,61 +1,61 @@
 {
   "provider": "Twelve Data",
-  "updated_at": "2026-12-24T14:53:33.287Z",
+  "updated_at": "2026-12-24T15:50:47.690Z",
   "quotes": {
     "NVDA": {
-      "price": 142.785,
+      "price": 142.15,
       "previous_close": 140.81,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:52:35.697Z",
+      "retrieved_at": "2026-12-24T15:49:50.430Z",
       "currency": "USD"
     },
     "AAPL": {
-      "price": 343.41,
+      "price": 344.7,
       "previous_close": 342.42999,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:52:43.961Z",
+      "retrieved_at": "2026-12-24T15:49:58.617Z",
       "currency": "USD"
     },
     "MSFT": {
-      "price": 463.84,
+      "price": 464.5,
       "previous_close": 460.20999,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:52:52.173Z",
+      "retrieved_at": "2026-12-24T15:50:06.795Z",
       "currency": "USD"
     },
     "GOOGL": {
-      "price": 292.1,
+      "price": 291.735,
       "previous_close": 289.42001,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:53:00.424Z",
+      "retrieved_at": "2026-12-24T15:50:14.970Z",
       "currency": "USD"
     },
     "AMZN": {
-      "price": 274.04,
+      "price": 273.945,
       "previous_close": 273.23999,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:53:08.641Z",
+      "retrieved_at": "2026-12-24T15:50:23.140Z",
       "currency": "USD"
     },
     "TSLA": {
-      "price": 395.88,
+      "price": 394.56,
       "previous_close": 394.019989,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:53:16.856Z",
+      "retrieved_at": "2026-12-24T15:50:31.343Z",
       "currency": "USD"
     },
     "META": {
-      "price": 739.49,
+      "price": 738.95,
       "previous_close": 730.21997,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:53:25.071Z",
+      "retrieved_at": "2026-12-24T15:50:39.513Z",
       "currency": "USD"
     },
     "AMD": {
-      "price": 489,
+      "price": 488.55,
       "previous_close": 487.62,
       "timestamp": 1798122600,
-      "retrieved_at": "2026-12-24T14:53:33.287Z",
+      "retrieved_at": "2026-12-24T15:50:47.690Z",
       "currency": "USD"
     }
   }
