@@ -1,61 +1,61 @@
 {
   "provider": "Twelve Data",
-  "updated_at": "2026-12-29T14:00:15.234Z",
+  "updated_at": "2026-12-29T14:52:52.040Z",
   "quotes": {
     "NVDA": {
-      "price": 141.85001,
-      "previous_close": 141.83,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T13:59:18.116Z",
+      "price": 141.33,
+      "previous_close": 141.85001,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:51:54.699Z",
       "currency": "USD"
     },
     "AAPL": {
-      "price": 343.76001,
-      "previous_close": 345.67001,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T13:59:26.326Z",
+      "price": 343.795,
+      "previous_close": 343.76001,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:52:02.906Z",
       "currency": "USD"
     },
     "MSFT": {
-      "price": 463.73001,
-      "previous_close": 466.63,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T13:59:34.460Z",
+      "price": 461.96,
+      "previous_close": 463.73001,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:52:11.086Z",
       "currency": "USD"
     },
     "GOOGL": {
-      "price": 290.16,
-      "previous_close": 292.91,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T13:59:42.595Z",
+      "price": 288.08,
+      "previous_close": 290.16,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:52:19.292Z",
       "currency": "USD"
     },
     "AMZN": {
-      "price": 274.040009,
-      "previous_close": 274.20999,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T13:59:50.730Z",
+      "price": 274.02,
+      "previous_close": 274.040009,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:52:27.475Z",
       "currency": "USD"
     },
     "TSLA": {
-      "price": 385.82999,
-      "previous_close": 393.51999,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T13:59:58.881Z",
+      "price": 388.3,
+      "previous_close": 385.82999,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:52:35.665Z",
       "currency": "USD"
     },
     "META": {
-      "price": 729.10999,
-      "previous_close": 736.89001,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T14:00:07.095Z",
+      "price": 725.46,
+      "previous_close": 729.10999,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:52:43.847Z",
       "currency": "USD"
     },
     "AMD": {
-      "price": 484.13,
-      "previous_close": 481.10001,
-      "timestamp": 1798468200,
-      "retrieved_at": "2026-12-29T14:00:15.234Z",
+      "price": 478.84,
+      "previous_close": 484.13,
+      "timestamp": 1798554600,
+      "retrieved_at": "2026-12-29T14:52:52.040Z",
       "currency": "USD"
     }
   }
